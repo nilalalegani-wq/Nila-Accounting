@@ -1,0 +1,6 @@
+{
+  "name": "Accountix",
+  "description": "پلتفرم حسابداری هوشمند، دوبل و مدیریت مالی فارسی‌زبان با پردازش هوشمند پیامک‌های بانکی و طراحی گلس‌مورفیسم مدرن",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

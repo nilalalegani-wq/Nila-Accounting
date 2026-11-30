@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Accountix — Product & Engineering Design Specification v2.0</title>
+<style>
+@font-face{font-family:'Vazirmatn';src:url('file:///C:/Users/Nila/AppData/Local/Temp/prd_fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Vazirmatn';src:url('file:///C:/Users/Nila/AppData/Local/Temp/prd_fonts/Vazirmatn-Medium.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Vazirmatn';src:url('file:///C:/Users/Nila/AppData/Local/Temp/prd_fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700}
+@page{size:A4;margin:16mm 14mm}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#1a1d21;font-family:'Vazirmatn',Tahoma,sans-serif;font-size:10.2pt;line-height:1.85}
+.page{page-break-after:always}
+.page:last-child{page-break-after:auto}
+.cover{height:250mm;display:flex;flex-direction:column;justify-content:center;padding:0 8mm}
+.cover .kicker{color:#4f6ef7;font-weight:700;font-size:11pt;letter-spacing:1px}
+.cover h1{font-size:27pt;line-height:1.45;margin:10px 0 6px}
+.cover .sub{color:#555;font-size:12.5pt;margin-bottom:28px}
+.cover .meta{border-top:2px solid #1a1d21;padding-top:16px;font-size:10pt;color:#333}
+.cover .meta td{padding:3px 0;vertical-align:top}
+.cover .meta td:first-child{font-weight:700;width:110px;color:#555}
+h1.sec{font-size:16pt;font-weight:700;color:#0b1530;border-bottom:3px solid #4f6ef7;padding-bottom:6px;margin:6px 0 14px}
+h2{font-size:12.5pt;font-weight:700;color:#1a2b5e;margin:16px 0 6px}
+h3{font-size:11pt;font-weight:700;color:#333;margin:12px 0 4px}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-right:20px}
+li{margin:3px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:9.4pt}
+th,td{border:1px solid #c9cede;padding:5px 8px;text-align:right;vertical-align:top}
+th{background:#eef1fb;color:#0b1530;font-weight:700}
+tr:nth-child(even) td{background:#f8f9fd}
+code,.mono{font-family:Consolas,'Courier New',monospace;font-size:8.8pt;direction:ltr;unicode-bidi:embed;background:#f2f3f7;padding:1px 5px;border-radius:3px;color:#24335c}
+pre{background:#f2f3f7;border:1px solid #d8dce8;border-radius:6px;padding:10px 12px;font-family:Consolas,monospace;font-size:8.6pt;direction:ltr;text-align:left;overflow-x:auto;white-space:pre;line-height:1.55}
+.note{background:#fff8e6;border-right:4px solid #e0a800;border-radius:4px;padding:8px 12px;margin:10px 0;font-size:9.6pt}
+.note.blue{background:#eef4ff;border-right-color:#4f6ef7}
+.note.red{background:#fdeeee;border-right-color:#d43a3a}
+.ok{background:#eefaf1;border-right:4px solid #2e9e5b;border-radius:4px;padding:8px 12px;margin:10px 0;font-size:9.6pt}
+.tag{display:inline-block;background:#4f6ef7;color:#fff;border-radius:10px;padding:0 9px;font-size:8.4pt;font-weight:500;margin-inline-start:6px;vertical-align:1px}
+.tag.p1{background:#d43a3a}.tag.p2{background:#e0a800}.tag.p3{background:#6b7280}
+.small{font-size:9pt;color:#555}
+.toc li{margin:5px 0}
+.check{font-size:9.6pt}
+.check td{border:none;border-bottom:1px solid #e3e6ef;padding:5px 4px}
+.bx{border:1px solid #c9cede;border-radius:6px;padding:8px 12px;margin:8px 0;background:#fbfcff}
+.frm{font-weight:700;color:#0b1530}
+.page{break-inside:auto}.page table,.page pre{break-inside:avoid} h2,h3{break-after:avoid}
+.note,.ok{break-inside:avoid}
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="page cover">
+  <div class="kicker">PRODUCT &amp; ENGINEERING DESIGN SPEC — v2.0</div>
+  <h1>سند طراحی محصول و مشخصات فنی<br>اپلیکیشن حسابداری هوشمند اندروید</h1>
+  <div class="sub">پلتفرم مالی فارسی‌زبان · معماری ماژولار · Offline-First · UI/UX ممتاز با Glassmorphism · Motion و Performance بهینه · اجرای خودمختار ایجنت</div>
+  <table class="meta">
+    <tr><td>نام پروژه (موقت)</td><td><b>Accountix</b> — قابل تغییر؛ نام نهایی در «تصمیمات باز» سند ۱۶</td></tr>
+    <tr><td>پلتفرم</td><td>Android (Kotlin + Jetpack Compose + Material 3)</td></tr>
+    <tr><td>منبع سند</td><td>بازسازی و تکمیل مکالمه «احوالپرسی دوستانه» (ChatGPT، ذخیره‌شده در همین پوشه)</td></tr>
+    <tr><td>مخاطب سند</td><td>ایجنت‌های توسعه؛ سند به‌گونه‌ای نوشته شده که پیاده‌سازی بدون پرسش اضافه آغاز شود</td></tr>
+    <tr><td>وضعیت</td><td>آماده شروع فاز ۱ (Financial Core) — پیش‌فرض‌های باز در بخش ۳ مستند شده‌اند</td></tr>
+    <tr><td>قواعد تغییر</td><td>هر تغییر در این سند باید با تغییر نسخه و ثبت در جدول «تاریخچه نسخه» همراه باشد</td></tr>
+  </table>
+</div>
+
+<!-- ================= TOC ================= -->
+<div class="page">
+  <h1 class="sec">فهرست مطالب</h1>
+  <ol class="toc" style="font-size:10.5pt">
+    <li>خلاصه اجرایی و اهداف محصول</li>
+    <li>بازار هدف، پرسونا‌ها و جایگاه‌یابی</li>
+    <li>تصمیمات باز و پیش‌فرض‌های پذیرفته‌شده برای شروع</li>
+    <li>محدوده نسخه اول (MVP / فاز ۱) و معیارهای پذیرش</li>
+    <li>مدل داده (Room / SQLite) — طرح کامل جداول</li>
+    <li>موتور مالی و حسابداری دوبل — قواعد غیرقابل مذاکره</li>
+    <li>نقشه ویژگی‌های فازهای ۲ تا ۵ (نسخه‌های تجاری)</li>
+    <li>مدل درآمدزایی (Freemium) و قواعد گیت اشتراک</li>
+    <li>معماری فنی و ساختار ماژول‌ها</li>
+    <li>الزامات بومی‌سازی فارسی (تقویم شمسی، ارز، RTL، اعداد)</li>
+    <li>امنیت، حریم خصوصی و پشتیبان‌گیری</li>
+    <li>الزامات غیرعملکردی، تست و پذیرش</li>
+    <li>نقشه راه توسعه و معیار خروج هر فاز</li>
+    <li>شاخص‌های موفقیت (KPI)</li>
+    <li>چک‌لیست شروع کار برای ایجنت (Sprint 0)</li>
+    <li>سؤالات باز و تصمیمات نیازمند تأیید کاربر</li>
+    <li>ضمیمه A — خلاصه مکالمه منبع</li>
+    <li>۱۸. کتابچه طراحی UI/UX و Design System</li>
+    <li>۱۹. موتور هوشمند دریافت و پردازش پیامک بانکی</li>
+    <li>۲۰. مدل داده، جریان‌ها و قراردادهای فنی SMS</li>
+    <li>۲۱. پروتکل اجرای ایجنت و معیارهای پذیرش تکمیلی</li>
+<li>۱۸.۱۲. مشخصات اجرایی تکمیلی UI/UX و تجربه صفحه‌ها</li>
+<li>۲۳. سیستم انیمیشن، Motion Design و Performance Budget</li>
+<li>۲۴. پروتکل اجرای خودمختار و پیوسته ایجنت</li>
+<li>۲۵. معیار تحویل نهایی و Definition of Done جامع</li>
+  </ol>
+  <div class="note blue"><b>راهنمای خواندن برای ایجنت:</b> بخش ۴ محدوده کدنویسی فعلی است؛ بخش‌های ۷، ۸ فقط برای «طراحی برای آینده» هستند و نباید در فاز ۱ پیاده‌سازی شوند، مگر جایی که صریحاً به‌عنوان پیش‌نیاز معماری (مثل طرح دوبل در بخش ۶) الزام شده است. بخش ۱۵ اولین کارهای عملی را فهرست می‌کند.</div>
+</div>
+
+<!-- ================= 1 ================= -->
+<div class="page">
+  <h1 class="sec">۱. خلاصه اجرایی و اهداف محصول</h1>
+  <p>محور تصمیم مکالمه منبع: ساخت یک اپ حسابداری «در سطح تجاری با قابلیت درآمدزایی». جمع‌بندی دستیار منبع: <b>«ساخت یک پلتفرم مالی و حسابداری شخصی و کسب‌وکاری برای اندروید که از ابتدا با معماری تجاری، قابلیت توسعه و مدل درآمدی طراحی شود»</b> — نه یک Expense Tracker ساده.</p>
+
+  <h2>۱.۱ چشم‌انداز محصول</h2>
+  <p>یک نرم‌افزار حسابداری مدرن برای بازار فارسی‌زبان که سه «امضای محصول» دارد (نقل مستقیم از منبع):</p>
+  <ul>
+    <li>طراحی فوق‌العاده مدرن و حرفه‌ای؛</li>
+    <li>حسابداری دقیق با تجربه کاربری بسیار ساده؛</li>
+    <li>هوش مصنوعی که واقعاً در مدیریت امور مالی به کار بیاید (فاز ۴؛ در MVP فقط آمادگی معماری).</li>
+  </ul>
+
+  <h2>۱.۲ اهداف نسخه ۱ (MVP)</h2>
+  <table>
+    <tr><th>هدف</th><th>شرح</th><th>معیار سنجش</th></tr>
+    <tr><td>هسته مالی قابل‌اعتماد</td><td>ثبت درآمد/هزینه/انتقال با دقت کامل و بدون خطای محاسبه</td><td>صفر خطای محاسباتی در تست‌های خودکار موتور مالی</td></tr>
+    <tr><td>سرعت ثبت</td><td>ثبت هر تراکنش حداکثر ۳ لمس از صفحه داشبورد</td><td>میانگین زمان ثبت &lt; ۸ ثانیه</td></tr>
+    <tr><td>اعتمادپذیری</td><td>Audit Trail کامل، اسناد قطعی غیرقابل ویرایش بی‌ردپا</td><td>هر تغییر ثبت‌شده در جدول audit قابل بازسازی باشد</td></tr>
+    <tr><td>آمادگی تجاری</td><td>طرح دوبل + گیت اشتراک + In-App Billing در معماری از روز اول</td><td>افزودن پلن Pro بدون تغییر طرح DB هسته</td></tr>
+    <tr><td>بومی فارسی</td><td>تقویم شمسی، تومان/ریال، RTL کامل</td><td>تمام تاریخ‌ها و مبالغ صحیح در UI فارسی</td></tr>
+  </table>
+
+  <h2>۱.۳ اهداف ناموفق (Non-Goals) برای MVP</h2>
+  <ul>
+    <li>فروش، انبارداری، چک، فاکتور، حقوق و دستمزد — تماماً فاز ۲ و بعد (بخش ۷).</li>
+    <li>همگام‌سازی ابری و حساب کاربری — فاز ۳؛ اما طرح جدول‌ها و ID ها باید از ابتدا Sync-friendly باشد (بخش ۵.۱).</li>
+    <li>ثبت قطعی اسناد مالی توسط AI بدون تأیید کاربر — همیشه ممنوع (نقل مستقیم منبع: «AI نباید مستقیماً اسناد مالی قطعی ثبت کند؛ عملیات مالی باید از طریق اعتبارسنجی و تأیید کاربر انجام شود»).</li>
+    <li>تبلیغات درون‌برنامه‌ای — منبع صریحاً منع کرده: «اطلاعات مالی کاربر نباید به ابزار تبلیغاتی تبدیل شود».</li>
+  </ul>
+</div>
+
+<!-- ================= 2 ================= -->
+<div class="page">
+  <h1 class="sec">۲. بازار هدف، پرسونا‌ها و جایگاه‌یابی</h1>
+  <p>جمع‌بندی منبع: «بازار هدف مناسب برای شروع، کاربران فارسی‌زبان هستند؛ مخصوصاً فروشگاه‌های کوچک، فریلنسرها، کسب‌وکارهای خانگی و افرادی که می‌خواهند دخل‌وخرج و امور مالی خود را مدیریت کنند.»</p>
+
+  <h2>۲.۱ پرسونا‌ها</h2>
+  <table>
+    <tr><th>پرسونا</th><th>نیاز اصلی</th><th>رفتار انتظاری</th><th>مسیر درآمد</th></tr>
+    <tr><td>نیلا — کاربر شخصی</td><td>دخل‌وخرج، بودجه ماهانه، موجودی چندحسابی</td><td>ثبت سریع روزانه، داشبورد ساده</td><td>Free → Pro (گزارش پیشرفته، پشتیبان ابری)</td></tr>
+    <tr><td>امیر — فریلنسر</td><td>طلب از مشتری‌ها، سود پروژه، رسیدها</td><td>ثبت طلب، یادآوری سررسید، پیوست فاکتور</td><td>Pro</td></tr>
+    <tr><td>خانم رضایی — فروشگاه کوچک</td><td>فاکتور، انبار، چک، حساب مشتریان</td><td>کار سنگین روزانه، خروجی PDF/Excel</td><td>Business (فاز ۲+)</td></tr>
+  </table>
+
+  <h2>۲.۲ جایگاه‌یابی رقابتی</h2>
+  <p>نقل منبع: «محصول را در جایگاه یک نرم‌افزار حسابداری مدرن قرار بده، نه صرفاً یک Expense Tracker.» تمایزها: <b>دقت حسابداری (دوبل از پایه) + سادگی UX + هوش مصنوعی کاربردی + بومی‌سازی کامل فارسی.</b></p>
+  <div class="note"><b>ریسک شناخته‌شده:</b> رقبا (نرم‌افزارهای حسابداری ایرانی رومیزی/موبایلی و اپ‌های مدیریت هزینه) وجود دارند؛ موفقیت به اجرای بی‌نقص اعتمادپذیری و سادگی وابسته است، نه صرفاً تعداد فیچرها.</div>
+</div>
+
+<!-- ================= 3 ================= -->
+<div class="page">
+  <h1 class="sec">۳. تصمیمات باز و پیش‌فرض‌های پذیرفته‌شده برای شروع</h1>
+  <p>مکالمه منبع با ۳ سؤال باز تمام شد. برای اینکه ایجنت بدون توقف شروع کند، <b>گزینه سوم هر سؤال (توصیه صریح منبع)</b> به‌عنوان پیش‌فرض قفل شده است؛ کاربر می‌تواند در هر زمان تغییر دهد (تغییرها فقط بخش‌های ۴، ۷، ۸ را عوض می‌کنند، نه هسته بخش ۵ و ۶).</p>
+  <table>
+    <tr><th>#</th><th>سؤال منبع</th><th>گزینه‌ها</th><th>پیش‌فرض قفل‌شده</th></tr>
+    <tr><td>D1</td><td>بازار هدف محصول کدام است؟</td><td>الف) شخصی و دخل‌وخرج · ب) کسب‌وکار و فروشگاه‌ها · ج) هر دو؛ یک پلتفرم با دو فضای کاری مستقل</td><td><b>ج</b> — پلتفرم با «فضای کاری» (Workspace)؛ فاز ۱ فقط فضای شخصی را فعال می‌کند و جدول workspaces از ابتدا وجود دارد</td></tr>
+    <tr><td>D2</td><td>مخاطب اصلی چه کسانی هستند؟</td><td>الف) افراد و خانواده‌ها · ب) فریلنسرها، فروشگاه‌ها و کسب‌وکارهای کوچک · ج) شرکت‌ها و حسابداران حرفه‌ای · د) تمام گروه‌ها</td><td><b>د</b> — با ورود مرحله‌ای: MVP برای الف و ب؛ ج از فاز ۲</td></tr>
+    <tr><td>D3</td><td>رویکرد امکانات چگونه باشد؟</td><td>الف) ساده و سریع · ب) کاملاً حرفه‌ای · ج) ترکیبی؛ ساده برای مبتدی و قدرتمند برای حرفه‌ای</td><td><b>ج</b> (نقل منبع: «گزینه سوم در هر سه بخش جذاب‌ترین مسیر تجاری است»)</td></tr>
+  </table>
+  <h2>۳.۱ سایر پیش‌فرض‌های اجرایی</h2>
+  <table>
+    <tr><th>موضوع</th><th>پیش‌فرض</th></tr>
+    <tr><td>نام محصول</td><td>Accountix (موقت) — تصمیم نهایی با کاربر</td></tr>
+    <tr><td>کانال انتشار</td><td>Google Play + بازار (Cafe Bazaar)؛ Billing: Google Play Billing و IAB بازار در لایه انتزاعی مشترک</td></tr>
+    <tr><td>ارز پیش‌فرض</td><td>تومان (قابل تغییر به ریال در تنظیمات) — بخش ۱۰</td></tr>
+    <tr><td>بک‌اند</td><td>در فاز ۱ هیچ وابستگی سروری لازم نیست؛ طراحی سمت کلاینت Offline-First (بخش ۹)</td></tr>
+    <tr><td>حداقل SDK</td><td>minSdk 26 (Android 8) — پوشش اکثریت دستگاه‌های فعال؛ targetSdk آخرین نسخه پایدار</td></tr>
+  </table>
+</div>
+
+<!-- ================= 4 ================= -->
+<div class="page">
+  <h1 class="sec">۴. محدوده نسخه اول (MVP / فاز ۱) و معیارهای پذیرش</h1>
+  <p>ساختار MVP از «فاز اول: Financial Core — اولویت بسیار بالا» منبع گرفته شده: حساب‌ها و کیف پول‌ها، درآمد و هزینه، دسته‌بندی‌ها، اشخاص و بدهی‌ها، داشبورد و گزارش پایه، پایگاه داده و موتور مالی. هر فیچر با شرح رفتار + معیار پذیرش (AC) آمده است.</p>
+
+  <h2>۴.۱ F-01 داشبورد مالی هوشمند <span class="tag p1">بسیار بالا</span></h2>
+  <p>نقل منبع (شامل): موجودی کل حساب‌ها، درآمد و هزینه ماهانه، نمودار جریان نقدینگی، سود و زیان، بدهی‌ها و طلب‌ها، مقایسه عملکرد ماهانه.</p>
+  <ul>
+    <li><b>AC1:</b> کارت موجودی کل = جمع موجودی همه حساب‌های فعال (به ارز نمایش) و با تغییر هر تراکنش بلافاصله به‌روز شود.</li>
+    <li><b>AC2:</b> کارت «این ماه» درآمد/هزینه/مانده ماه جاری شمسی را نشان دهد؛ با زدن روی آن فهرست تراکنش‌های ماه با فیلتر اعمال‌شده باز شود.</li>
+    <li><b>AC3:</b> نمودار جریان نقدینگی روزانه/ماهانه (تفاوت ورودی و خروجی تجمعی) با ۶ ماه اخیر.</li>
+    <li><b>AC4:</b> کارت «بدهی‌ها و طلب‌ها»: جمع مانده بدهکاران و طلبکاران با کلیک باز شدن دفتر اشخاص.</li>
+    <li><b>AC5:</b> مقایسه ماهانه: درصد تغییر نسبت به ماه قبل با جهت (↑/↓) و رنگ معنادار (فقط رنگ، نه صرفاً نماد).</li>
+    <li><b>AC6:</b> حالت خالی (اولین اجرا): راهنمای ۳ مرحله‌ای «ساخت حساب اول → ثبت اولین تراکنش».</li>
+  </ul>
+
+  <h2>۴.۲ F-02 مدیریت تراکنش‌ها <span class="tag p1">بسیار بالا</span></h2>
+  <p>نقل منبع: ثبت درآمد و هزینه، دسته‌بندی هوشمند، تراکنش تکرارشونده، انتقال بین حساب‌ها، پیوست تصویر فاکتور و رسید، جستجو و فیلتر پیشرفته.</p>
+  <ul>
+    <li><b>AC1:</b> ثبت درآمد/هزینه از Bottom Sheet مشترک با نوع (درآمد/هزینه/انتقال)، مبلغ، حساب، دسته، تاریخ (پیش‌فرض امروز شمسی)، توضیح، پیوست، شخص مرتبط، برچسب.</li>
+    <li><b>AC2:</b> انتقال بین حساب‌ها <b>هرگز</b> در درآمد/هزینه محاسبه نشود (خطای کلاسیک صفر شود)؛ دو ردیف دوبل داخلی می‌سازد (بخش ۶).</li>
+    <li><b>AC3:</b> مبالغ با عدد صحیح مینور-یونیت (بخش ۵.۱) و اعتبارسنجی (مثبت، حد مجاز، بدون NaN).</li>
+    <li><b>AC4:</b> پیوست: عکس از دوربین یا گالری، فشرده‌سازی، ذخیره امن (بخش ۱۱)، نمایش در جزئیات تراکنش.</li>
+    <li><b>AC5:</b> ویرایش/حذف تراکنش‌ها: تراکنش‌های ساده قابل ویرایش با ثبت Audit؛ «اسناد قطعی» فقط با سند اصلاحی (بخش ۶.۳).</li>
+    <li><b>AC6:</b> تکرارشونده: قاعده روزانه/هفتگی/ماهانه (شمسی) با «تا اطلاع ثانوی/تا تاریخ»؛ تولید خودکار توسط WorkManager با پیش‌نمایش و ویرایش قاعده.</li>
+    <li><b>AC7:</b> جستجوی متنی در عنوان/توضیح/شخص/مبلغ + فیلتر نوع/دسته/حساب/بازه تاریخ (شمسی)/برچسب؛ ترکیب فیلترها؛ خالی بودن نتیجه با پیام راهنما.</li>
+    <li><b>AC8:</b> گروه‌بندی فهرست بر اساس روز شمسی با سرگروه تاریخ و جمع روز.</li>
+  </ul>
+
+  <h2>۴.۳ F-03 حساب‌ها و کیف پول‌ها <span class="tag p1">بسیار بالا</span></h2>
+  <p>نقل منبع: حساب بانکی، صندوق نقدی، کیف پول دیجیتال، حساب ارزی، انتقال وجه، مغایرت‌گیری موجودی.</p>
+  <ul>
+    <li><b>AC1:</b> انواع حساب: بانکی، نقدی، کیف پول دیجیتال، ارزی، سایر — با نام، ارز، موجودی افتتاحیه، رنگ/آیکن، فعال/غیرفعال.</li>
+    <li><b>AC2:</b> موجودی هر حساب = موجودی افتتاحیه + جمع تراکنش‌ها (هرگز مقدار دستی قابل‌ویرایش؛ فقط با «مغایرت‌گیری»).</li>
+    <li><b>AC3:</b> مغایرت‌گیری: کاربر موجودی واقعی را وارد می‌کند؛ اگر اختلاف بود، تراکنش تعدیلی خودکار با توضیح ساخت و ثبت Audit شود.</li>
+    <li><b>AC4:</b> غیرفعال‌کردن حساب فقط بعد از صفر شدن مانده (یا انتقال مانده به حساب دیگر)؛ حذف فیزیکی حساب دارای تراکنش ممنوع.</li>
+    <li><b>AC5:</b> حساب ارزی: موجودی و تراکنش‌ها در ارز خودش؛ در موجودی کل فقط به‌نرخ ثبت‌شده دستی کاربر (نرخ ارز خودکار = فاز ۳).</li>
+  </ul>
+
+  <h2>۴.۴ F-04 دسته‌بندی‌ها <span class="tag p1">بسیار بالا</span></h2>
+  <ul>
+    <li><b>AC1:</b> دسته والد/فرزند؛ مجموعه پیش‌فرض فارسی یک‌بارها seed شود (درآمد: حقوق، فروش، هدیه...؛ هزینه: خوراک، حمل‌ونقل، اجاره، قبوض، تفریح...).</li>
+    <li><b>AC2:</b> افزودن/ویرایش دسته کاربر با رنگ و آیکن؛ حذف دسته دارای تراکنش فقط با انتقال تراکنش‌ها به دسته دیگر (بدون orphan).</li>
+    <li><b>AC3:</b> «دسته‌بندی هوشمند» (منبع): پیشنهاد دسته بر اساس سابقه نام/توضیح (قاعده ساده MVP؛ AI کامل = فاز ۴) — پیشنهاد قابل رد.</li>
+  </ul>
+
+  <h2>۴.۵ F-05 اشخاص، بدهی و طلب <span class="tag p1">بسیار بالا</span></h2>
+  <p>نقل منبع: ثبت مشتری و تأمین‌کننده، ثبت بدهی و طلب، تسویه چندمرحله‌ای، تاریخ سررسید، دفتر حساب اشخاص، یادآوری پرداخت.</p>
+  <ul>
+    <li><b>AC1:</b> مخاطب با نام، تلفن، نوع (مشتری/تأمین‌کننده/هر دو)، یادداشت.</li>
+    <li><b>AC2:</b> ثبت «طلب از شخص» یا «بدهی به شخص» با مبلغ، سررسید شمسی، حساب مبدأ/مقصد تسویه.</li>
+    <li><b>AC3:</b> تسویه چندمرحله‌ای: هر تسویه تراکنش واقعی (ورود/خروج وجه به حساب) می‌سازد و مانده شخص را کم می‌کند؛ تسویه جزئی و تسویه کامل هر دو.</li>
+    <li><b>AC4:</b> دفتر حساب شخص: گردش کامل (مانده اولیه + ردیف‌ها + مانده جاری) به‌صورت سطر به سطر.</li>
+    <li><b>AC5:</b> یادآوری: نوتیفیکیشن ۱ روز قبل از سررسید و در روز سررسید؛ پذیرش/به‌تعویق انداختن از خود نوتیفیکیشن.</li>
+    <li><b>AC6:</b> مانده هر شخص از دفترش محاسبه می‌شود (نه فیلد نگهداری‌شده) — سازگاری با Sync فاز ۳.</li>
+  </ul>
+
+  <h2>۴.۶ F-06 گزارش پایه <span class="tag p2">بالا</span></h2>
+  <ul>
+    <li><b>AC1:</b> گزارش درآمد/هزینه ماهانه با تفکیک دسته (سهم٪ و مبلغ) و مقایسه با ماه قبل.</li>
+    <li><b>AC2:</b> گزارش جریان نقدی: ورودی/خروجی/مانده هر ماه در بازه انتخابی شمسی.</li>
+    <li><b>AC3:</b> سود و زیان ساده MVP: درآمد − هزینه (بدون بهای تمام‌شده؛ نسخه حرفه‌ای = فاز ۲).</li>
+    <li><b>AC4:</b> خروجی CSV از هر گزارش (PDF/Excel حرفه‌ای = فاز ۲).</li>
+    <li><b>AC5:</b> نمودارها: میله‌ای ماهانه و دونات دسته‌بندی؛ همه نمودارها لیست متنی معادل داشته باشند (دسترس‌پذیری).</li>
+  </ul>
+
+  <h2>۴.۷ F-07 تنظیمات، امنیت و پشتیبان‌گیری <span class="tag p1">بسیار بالا</span></h2>
+  <ul>
+    <li><b>AC1:</b> قفل اپ با PIN یا بیومتریک (BiometricPrompt)؛ قفل در پس‌زمینه بعد ۲ دقیقه؛ قابل غیرفعال کردن.</li>
+    <li><b>AC2:</b> پشتیبان‌گیری: خروجی/بازیابی دستی کل داده (فایل رمزنگاری‌شده در حافظه کاربر) + بازیابی با پیش‌نمایش و تأیید.</li>
+    <li><b>AC3:</b> تقویم پیش‌فرض (شمسی/میلادی)، ارز و واحد (تومان/ریال)، شروع هفته/ماه.</li>
+    <li><b>AC4:</b> حذف کامل داده (پاک‌سازی همه‌چیز با تأیید دو مرحله‌ای).</li>
+  </ul>
+</div>
+
+<!-- ================= 5 ================= -->
+<div class="page">
+  <h1 class="sec">۵. مدل داده (Room / SQLite) — طرح کامل جداول</h1>
+  <p>قواعد کلی: همه جداول <span class="mono">id: String (UUIDv7)</span> (سازگار با Sync فاز ۳) دارند؛ <span class="mono">created_at / updated_at</span> به‌صورت UTC epoch-millis؛ <span class="mono">deleted_at</span> برای حذف نرم؛ همه تاریخ‌های مالی در ستون <span class="mono">date_local</span> (تاریخ محلی به‌صورت ISO yyyy-MM-dd برای گروه‌بندی روز) و <span class="mono">date_utc</span> ذخیره می‌شوند و نمایش با تقویم شمسی انجام می‌شود.</p>
+
+  <h2>۵.۱ قاعده طلایی مبالغ</h2>
+  <div class="ok"><b>Money = مبلغ صحیح در مینور-یونیت + کد ارز.</b> برای تومان/ریال مقدار صحیح (long) است؛ هرگز Float/Double (نقل مستقیم منبع: «محاسبات مالی با Decimal دقیق انجام شوند، نه Float و Double»). نمایش با تقسیم‌بندی در لایه UI. اگر روزی ارزهای اعشاری لازم شد، <span class="mono">scale</span> در جدول currencies پیش‌بینی شده است.</div>
+
+  <h2>۵.۲ جداول MVP</h2>
+  <table>
+    <tr><th>جدول</th><th>فیلدها</th><th>نکات</th></tr>
+    <tr><td><span class="mono">workspaces</span></td><td>id، name، type(personal/business)، is_active، currency_default</td><td>تصمیم D1؛ فاز ۱ یک فضای شخصی خودکار؛ چندفضایی از فاز ۲ (پلن Business)</td></tr>
+    <tr><td><span class="mono">accounts</span></td><td>id، workspace_id، name، type(bank/cash/wallet/foreign/other)، currency_code، opening_balance_minor، color، icon، is_active، order، note</td><td>موجودی جاری مشتق می‌شود؛opening_balance با تراکنش افتتاحیه دوبل ثبت می‌شود</td></tr>
+    <tr><td><span class="mono">currencies</span></td><td>code، name_fa، scale، is_base، manual_rate_to_base</td><td>IRR/TOMAN با scale=0؛ رزرو برای ارزهای اعشاری</td></tr>
+    <tr><td><span class="mono">categories</span></td><td>id، workspace_id، parent_id، name، kind(income/expense/both)، color، icon، is_system، order</td><td>حذف والد فقط با انتقال فرزندان</td></tr>
+    <tr><td><span class="mono">contacts</span></td><td>id، workspace_id، name، phone، kind(customer/supplier/both)، note</td><td>مانده از ledger مشتق می‌شود</td></tr>
+    <tr><td><span class="mono">transactions</span></td><td>id، workspace_id، kind(income/expense/transfer)، date_local، date_utc، title، note، category_id، contact_id، tags، source(manual/widget/recurring/import/ai)، status(cleared/void)، created_by</td><td>سرور حقیقت برای UI؛ زیر درخت‌های دوبل از طریق document_id</td></tr>
+    <tr><td><span class="mono">transaction_accounts</span></td><td>id، transaction_id، account_id، role(source/destination)، amount_minor، currency_code</td><td>انتقال: دو ردیف؛ درآمد/هزینه: یک ردیف</td></tr>
+    <tr><td><span class="mono">recurring_rules</span></td><td>id، template_tx_json، freq(daily/weekly/monthly)، interval، by_day، by_month_day، jalali_aware، start_date، end_date(null=بی‌پایان)، next_run_at، is_active</td><td>اجرای WorkManager با catch-up برای دوره‌های ازدست‌رفته</td></tr>
+    <tr><td><span class="mono">attachments</span></td><td>id، transaction_id، file_uri_encrypted، mime، size، thumb_path، ocr_status(none/pending/done/failed)، ocr_json</td><td>فایل‌ها در دایرکتوری خصوصی رمزنگاری‌شده</td></tr>
+    <tr><td><span class="mono">debts</span></td><td>id، workspace_id، contact_id، kind(receivable=طلب/payable=بدهی)، principal_minor، currency، due_date_local، status(open/settled/written_off)، title، note</td><td>تسویه چندمرحله‌ای با settlements</td></tr>
+    <tr><td><span class="mono">settlements</span></td><td>id، debt_id، transaction_id، amount_minor، settled_at</td><td>هر تسویه دقیقاً یک تراکنش واقعی می‌سازد</td></tr>
+    <tr><td><span class="mono">reminders</span></td><td>id، ref_type(debt/cheque/…)، ref_id، remind_at، title، channel(notif)، status(snoozed/done/dismissed)</td><td>معوق: مقایسه due_date با امروز</td></tr>
+    <tr><td><span class="mono">audit_log</span></td><td>id، entity، entity_id، action(create/update/void/correct)， before_json، after_json، at، app_version</td><td>فقط الحاقی (append-only)؛ هیچ مسیر ویرایش/حذفی ندارد</td></tr>
+    <tr><td><span class="mono">sync_ops</span></td><td>id، op_type، payload_json، created_at， pushed_at， conflict_json</td><td>صف عملیات برای فاز ۳؛ از روز اول در همه‌ی write-path ها نوشته می‌شود</td></tr>
+  </table>
+
+  <h2>۵.۳ جداول رزرو برای فازهای بعد (طرح امروز، ساخت بعداً)</h2>
+  <table>
+    <tr><th>فاز</th><th>جدول‌ها</th></tr>
+    <tr><td>۲</td><td>products، warehouses، stock_moves، invoices(+items)، purchase_orders، cheques(state machine: در جریان/واگذار/وصول/برگشت)، tax_rules، employees، payroll_runs</td></tr>
+    <tr><td>۳</td><td>users، memberships(نقش و دسترسی)، branches، subscriptions، entitlements، cloud_backup_meta</td></tr>
+    <tr><td>۴</td><td>ai_jobs(نوع، وضعیت، هزینه credit)، ai_insights</td></tr>
+  </table>
+</div>
+
+<!-- ================= 6 ================= -->
+<div class="page">
+  <h1 class="sec">۶. موتور مالی و حسابداری دوبل — قواعد غیرقابل مذاکره</h1>
+  <p>نقل مستقیم منبع: «حسابداری دوبل را از ابتدا در معماری دیتابیس پیش‌بینی کن، حتی اگر در نسخه اول رابط کاربری آن را ارائه ندهی.» و: «هر سند باید مجموع بدهکار و بستانکار برابر داشته باشد. اسناد قطعی نباید بی‌ردپا ویرایش یا حذف شوند؛ اصلاح از طریق سند اصلاحی انجام شود.»</p>
+
+  <h2>۶.۱ طرح دوبل</h2>
+  <table>
+    <tr><th>جدول</th><th>فیلدها</th></tr>
+    <tr><td><span class="mono">documents</span></td><td>id، workspace_id، doc_no (ترتیبی سالی)، doc_type(tx/opening/adjustment/correction)، date_local، memo، status(draft/final/voided)، source_transaction_id، correction_of_doc_id</td></tr>
+    <tr><td><span class="mono">journal_entries</span></td><td>id، document_id، ledger_account_code، debit_minor، credit_minor، currency_code، line_no، memo</td></tr>
+    <tr><td><span class="mono">ledger_accounts</span></td><td>code، name_fa، type(asset/liability/equity/income/expense)، is_system، active</td></tr>
+  </table>
+  <p>نقشه حساب‌های سیستمی MVP (کد/نام): <span class="mono">1001</span> موجودی هر حساب کاربر (به‌ازای هر account یک زیرحساب)، <span class="mono">1101</span> طلب از اشخاص، <span class="mono">2101</span> بدهی به اشخاص، <span class="mono">3001</span> سرمایه اولیه، <span class="mono">4001..</span> درآمد (دسته‌ها)، <span class="mono">5001..</span> هزینه (دسته‌ها).</p>
+
+  <h2>۶.۲ نگاشت عملیات به سند دوبل</h2>
+  <table>
+    <tr><th>عملیات UI</th><th>سند دوبل</th></tr>
+    <tr><td>درآمد ۵۰۰ به حساب بانکی (دسته فروش)</td><td>بدهکار ۱۰۰۱-بانک ۵۰۰ / بستانکار ۴۰۰۱-فروش ۵۰۰</td></tr>
+    <tr><td>هزینه ۲۰۰ از نقدی (دسته خوراک)</td><td>بدهکار ۵۰۰۱-خوراک ۲۰۰ / بستانکار ۱۰۰۱-نقدی ۲۰۰</td></tr>
+    <tr><td>انتقال ۳۰۰ نقدی→بانکی</td><td>بدهکار ۱۰۰۱-بانک ۳۰۰ / بستانکار ۱۰۰۱-نقدی ۳۰۰ (اثری بر درآمد/هزینه ندارد)</td></tr>
+    <tr><td>موجودی افتتاحیه ۱۰۰۰</td><td>بدهکار ۱۰۰۱ / بستانکار ۳۰۰۱</td></tr>
+    <tr><td>طلب ۷۰۰ از علی</td><td>بدهکار ۱۱۰۱-علی ۷۰۰ / بستانکار ۴۰۰۱ (یا معکوس برای بدهی)</td></tr>
+    <tr><td>تسویه طلب ۷۰۰ به نقدی</td><td>بدهکار ۱۰۰۱-نقدی ۷۰۰ / بستانکار ۱۱۰۱-علی ۷۰۰</td></tr>
+  </table>
+
+  <h2>۶.۳ قواعد سخت (Invariant) — توسط UseCase اعمال و با تست پوشش داده شود</h2>
+  <ol class="check" style="list-style:none;padding:0">
+    <li>☑ Σdebit = Σcredit برای هر document (ثبت در تراکنش DB اتمیک — Data Integrity منبع).</li>
+    <li>☑ سند final فقط با سند اصلاحی (correction) یا voiding اصلاح می‌شود؛ update/hard-delete ممنوع.</li>
+    <li>☑ هر تغییر (تراکنش، حساب، دسته، مخاطب، بدهی) ردیف append-only در audit_log می‌سازد (Audit Trail منبع).</li>
+    <li>☑ هیچ مسیر نوشتنی خارج از Repositoryهای دامنه مجاز نیست (DAO عمومی export نشود).</li>
+    <li>☑ مبالغ منفی/صفر ممنوع؛ ارز ردیف‌های یک سند یکسان.</li>
+    <li>☑ حذف منطقی (deleted_at) به‌جای حذف فیزیکی برای موجودیت‌های دارای سابقه مالی.</li>
+  </ol>
+</div>
+
+<!-- ================= 7 ================= -->
+<div class="page">
+  <h1 class="sec">۷. نقشه ویژگی‌های فازهای ۲ تا ۵ (نسخه‌های تجاری)</h1>
+  <p>این بخش «چرا طراحی باید از امروز برای آینده باشد» است؛ پیاده‌سازی فاز ۲+ فقط پس از تکمیل و پایداری فاز ۱. جداول زیر مستقیماً از منبع بازسازی شده‌اند.</p>
+  <h2>۷.۱ فاز ۲ — Commercial Features <span class="tag p2">پس از فاز ۱</span></h2>
+  <table>
+    <tr><th>قابلیت</th><th>توضیح (منبع)</th><th>اولویت درون‌فاز</th></tr>
+    <tr><td>فاکتور فروش</td><td>صدور فاکتور رسمی و غیررسمی، قالب‌ها، PDF، اشتراک‌گذاری</td><td>۱</td></tr>
+    <tr><td>فاکتور خرید</td><td>ثبت خرید و هزینه‌های تأمین</td><td>۲</td></tr>
+    <tr><td>مدیریت کالا</td><td>موجودی، انبار و گردش کالا؛ بهای تمام‌شده و «سود واقعی»</td><td>۳</td></tr>
+    <tr><td>انبارداری پیشرفته</td><td>چند انبار، انتقال کالا، نقطه سفارش</td><td>۵</td></tr>
+    <tr><td>مدیریت چک</td><td>چک دریافتی/پرداختی: ثبت، واگذاری، وصول، برگشت (state machine)</td><td>۴</td></tr>
+    <tr><td>فروش/خرید کامل</td><td>پیش‌فاکتور، برگشت از فروش، سفارش خرید، برگشت از خرید</td><td>۶</td></tr>
+    <tr><td>صندوق</td><td>صندوق‌گردانی، دریافت و پرداخت</td><td>۷</td></tr>
+    <tr><td>مالیات</td><td>محاسبه مالیات و گزارش‌های مرتبط</td><td>۸</td></tr>
+    <tr><td>حقوق و دستمزد</td><td>ثبت حقوق، مزایا و کسورات</td><td>۹</td></tr>
+    <tr><td>حسابداری UI</td><td>اسناد، دفتر روزنامه، دفتر کل، تراز آزمایشی، ترازنامه</td><td>۱۰</td></tr>
+    <tr><td>خروجی حرفه‌ای</td><td>PDF و Excel برای گزارش‌ها و فاکتورها؛ چاپ با قالب‌ها</td><td>موازی</td></tr>
+  </table>
+  <h2>۷.۲ فاز ۳ — Cloud &amp; Monetization</h2>
+  <ul>
+    <li>حساب کاربری، همگام‌سازی ابری (Offline-First + Conflict Resolution — منبع)، بکاپ خودکار.</li>
+    <li>اشتراک Pro و Business با سیستم لایسنس (بخش ۸).</li>
+    <li>مدیریت کاربران، نقش و سطح دسترسی؛ چند شعبه و چند مجموعه (کسب‌وکار منبع).</li>
+    <li>همگام‌سازی چند دستگاه؛ چند کسب‌وکار مستقل در یک حساب کاربری (منبع بخش ۴).</li>
+  </ul>
+  <h2>۷.۳ فاز ۴ — AI Accounting (تمایز رقابتی اصلی منبع)</h2>
+  <table>
+    <tr><th>قابلیت</th><th>شرح منبع</th><th>قاعده سخت</th></tr>
+    <tr><td>ثبت تراکنش با عکس (OCR)</td><td>عکس رسید/فاکتور → استخراج مبلغ و تاریخ، فروشنده، اقلام، مالیات و تخفیف، دسته‌بندی پیشنهادی</td><td>خروجی AI همیشه پیش‌نویس با تأیید کاربر است</td></tr>
+    <tr><td>ثبت صوتی</td><td>«امروز ۸۰۰ هزار تومان بابت خرید لوازم فروشگاه پرداخت کردم» → فرم پیش‌پرشده</td><td>تأیید کاربر پیش از ثبت</td></tr>
+    <tr><td>دستیار مکالمه‌ای</td><td>پرسش به زبان طبیعی: «این ماه چقدر هزینه کردم؟»، «چه کسانی هنوز بدهکارند؟»، «اگر روند ادامه یابد ماه بعد چقدر پول دارم؟»</td><td>پاسخ فقط از داده خود کاربر؛ عملیات با فرم تأیید</td></tr>
+    <tr><td>تحلیل رفتار مالی</td><td>هزینه‌های غیرعادی، پیش‌بینی کسری نقدینگی، رشد هزینه‌ها، پیشنهاد بودجه، تراکنش‌های تکراری</td><td>شفافیت منبع محاسبه در UI</td></tr>
+    <tr><td>دستور متنی به عملیات</td><td>«برای علی ۳ میلیون طلب ثبت کن و یادآوری پنجشنبه فعال کن»</td><td>پیش‌نویس + تأیید؛ هرگز ثبت قطعی مستقیم</td></tr>
+  </table>
+  <h2>۷.۴ فاز ۵ — Ecosystem</h2>
+  <ul>
+    <li>اتصال WooCommerce و فروشگاه آنلاین (سفارش، پرداخت، موجودی، حساب مشتریان یکپارچه — «مزیت رقابتی مهم» از نظر منبع)؛ API عمومی؛ نسخه وب؛ مدیریت چند شعبه؛ گزارش‌های مدیریتی پیشرفته.</li>
+  </ul>
+</div>
+
+<!-- ================= 8 ================= -->
+<div class="page">
+  <h1 class="sec">۸. مدل درآمدزایی (Freemium) و قواعد گیت اشتراک</h1>
+  <p>مدل منبع: «Freemium؛ هسته محصول رایگان، امکانات حرفه‌ای با اشتراک.» درآمدهای مکمل منبع: اشتراک ماهانه/سالانه، بسته‌های اعتباری AI، قالب‌های فاکتور و گزارش، نسخه اختصاصی شرکت‌ها، هزینه اتصال سرویس‌های جانبی، فضای ابری بیشتر.</p>
+  <h2>۸.۱ پلن‌ها (بازسازی دقیق منبع)</h2>
+  <table>
+    <tr><th>پلن</th><th>نقش</th><th>قیمت (منبع)</th><th>امکانات</th></tr>
+    <tr><td>Free</td><td>جذب کاربر</td><td>رایگان</td><td>ثبت درآمد و هزینه، مدیریت حساب‌ها، دسته‌بندی تراکنش‌ها، گزارش‌های پایه، استفاده آفلاین، یک کسب‌وکار</td></tr>
+    <tr><td>Pro</td><td>اشتراک پولی</td><td>تایید کاربر (سؤال باز Q3)</td><td>گزارش‌های پیشرفته، بدهکاران/بستانکاران، فاکتور و خروجی PDF، پشتیبان‌گیری ابری، OCR و ثبت هوشمند، یادآوری‌های خودکار، حذف محدودیت‌های رایگان</td></tr>
+    <tr><td>Business</td><td>اشتراک حرفه‌ای</td><td>تایید کاربر</td><td>حسابداری دوبل، انبارداری و کالا، چند کسب‌وکار، چند کاربر و سطح دسترسی، شعب، API و WooCommerce، گزارش‌های تخصصی</td></tr>
+    <tr><td>AI Credits</td><td>درآمد مکمل</td><td>بسته‌ای</td><td>اعتبار ماهانه دستیار AI، اعتبار جداگانه OCR، بسته‌های اضافه، پلن‌های ویژه تحلیل مالی</td></tr>
+  </table>
+  <h2>۸.۲ قواعد گیت (قابل پیاده‌سازی در فاز ۱ به‌صورت entitlement engine)</h2>
+  <ul>
+    <li>لایه <span class="mono">Entitlements</span>: منبع حق‌ها (billing + offline cache)؛ همه فیچرها فقط از طریق قابلیت‌سنجی (مثلاً <span class="mono">FeatureGate.ReportsAdvanced</span>) نه if-hardcoded.</li>
+    <li>در Free: حداکثر ۲ حساب + ۱ فضای کاری؛ خروجی CSV (نه PDF/Excel)؛ یادآوری دستی (نه خودکار)؛ پشتیبان محلی (نه ابری).</li>
+    <li>محدودیت‌ها روی «قابلیت‌های جدید» اعمال شود، نه دسترسی به داده گذشته کاربر (اطلاعات مالی هرگز گروگان اشتراک نشود — همسو با اصل اعتماد منبع).</li>
+    <li>Grace period: انقضای اشتراک → حالت read-only پلن قبلی تا ۷ روز، سپس کاهش پلن با حفظ کامل داده.</li>
+    <li>GPU Play Billing و IAB بازار هر دو در لایه انتزاعی <span class="mono">billing</span>؛ احراز خرید سمت کلاینت + اعتبارسنجی سروری از فاز ۳.</li>
+  </ul>
+</div>
+
+<!-- ================= 9 ================= -->
+<div class="page">
+  <h1 class="sec">۹. معماری فنی و ساختار ماژول‌ها</h1>
+  <h2>۹.۱ پشته فناوری (بازسازی جدول Technology Stack منبع)</h2>
+  <table>
+    <tr><th>لایه</th><th>انتخاب</th><th>یادداشت اجرایی</th></tr>
+    <tr><td>زبان</td><td>Kotlin (آخرین پایدار)</td><td>Coroutines + Flow</td></tr>
+    <tr><td>UI</td><td>Jetpack Compose + Material 3</td><td>تم روشن/تاریک؛ فونت فارسی باندل‌شده (Vazirmatn)</td></tr>
+    <tr><td>معماری</td><td>Clean Architecture + MVVM</td><td>UI ← ViewModel ← UseCase ← Repository ← DataSource</td></tr>
+    <tr><td>DI</td><td>Hilt</td><td>ماژول‌بندی DI همانند ساختار ماژول‌ها</td></tr>
+    <tr><td>DB محلی</td><td>Room + SQLite</td><td>طرح بخش ۵؛ Migration از روز اول با تست</td></tr>
+    <tr><td>کارهای پس‌زمینه</td><td>WorkManager</td><td>تکرارشونده‌ها، یادآوری‌ها، پشتیبان خودکار</td></tr>
+    <tr><td>شبکه</td><td>Retrofit + OkHttp</td><td>از فاز ۳؛ امروز فقط آماده‌سازی</td></tr>
+    <tr><td>Preferences</td><td>DataStore</td><td>تنظیمات + وضعیت entitlement</td></tr>
+    <tr><td>امنیت</td><td>Android Keystore + Encryption</td><td>بخش ۱۱</td></tr>
+    <tr><td>بک‌اند (آینده)</td><td>Ktor یا Spring Boot + PostgreSQL</td><td>تصمیم Q1؛ برای فاز ۳ — در فاز ۱ هیچ سروری لازم نیست</td></tr>
+    <tr><td>Sync</td><td>Offline-First + Conflict Resolution</td><td>صف sync_ops بخش ۵.۲؛ الگوی last-writer-wins + رزرو ترتیب اسناد</td></tr>
+    <tr><td>Billing</td><td>Google Play Billing / IAB بازار</td><td>بخش ۸.۲</td></tr>
+  </table>
+
+  <h2>۹.۲ ساختار ماژول‌ها (بازسازی درخت منبع + یادداشت‌ها)</h2>
+  <pre>app                       ← سوراخ‌سازی navigation + تزریق
+├── core
+│   ├── database          ← Room، Migration، DAO های داخلی
+│   ├── network           ← (فاز ۳)
+│   ├── security          ← Keystore، رمزنگاری فایل، PIN/بیومتریک
+│   ├── common            ← Money، JalaliDate، Result، Logger
+│   ├── designsystem      ← تم، تایپوگرافی، کامپوننت‌های مشترک
+│   └── navigation        ← مسیرها + deep link
+├── feature
+│   ├── dashboard         ├── transactions     ├── accounts
+│   ├── contacts          ├── invoices(ف۲)     ├── inventory(ف۲)
+│   ├── cheques(ف۲)       ├── reports          ├── accounting(ف۲)
+│   ├── aiassistant(ف۴)   └── settings
+├── domain
+│   ├── accounting        ← موتور دوبل، Document، Ledger (خالص)
+│   ├── transactions      ← UseCase های ثبت/ویرایش/تسویه
+│   ├── finance           ← گزارش‌ها، سود و زیان، جریان نقدی
+│   └── reporting         ← خروجی CSV/PDF (ف۲)
+└── data
+    ├── repository        ├── local      ├── remote(ف۳)      └── sync(ف۳)</pre>
+  <p class="small">قاعده وابستگی: feature ها فقط به domain و core وابسته‌اند؛ domain هیچ وابستگی به Android/Room ندارد (تست‌پذیری کامل موتور مالی).</p>
+
+  <h2>۹.۳ الگوی نمایشی برای ثبت تراکنش (قرارداد لایه‌ها)</h2>
+  <pre>// domain/accounting
+class PostDocumentUseCase(private val ledger: LedgerEngine, private val repo: DocRepo) {
+  operator fun invoke(doc: Document): Result&lt;DocNo&gt; =
+    ledger.validate(doc)           // Σdebit==Σcredit, currency consistency
+      .onSuccess { repo.postAtomic(doc, auditReason = it.source) }
+}</pre>
+</div>
+
+<!-- ================= 10 ================= -->
+<div class="page">
+  <h1 class="sec">۱۰. الزامات بومی‌سازی فارسی</h1>
+  <table>
+    <tr><th>حوزه</th><th>الزام</th><th>جزئیات پیاده‌سازی</th></tr>
+    <tr><td>تقویم شمسی</td><td>پشتیبانی کامل شمسی و میلادی (منبع بخش ۴)</td><td>کتابخانه jalali (مثل <span class="mono">kotlinx-datetime + تبدیل Jalali</span> یا کتابخانه معتبر) در core/common؛ ذخیره ISO محلی و تبدیل فقط در لایه نمایش؛ ماه‌های ۲۹–۳۱ روزه و اسفند کبیسه درست؛ سال مالی از فروردین</td></tr>
+    <tr><td>ارز و واحد</td><td>تومان و ریال با تبدیل دقیق (منبع)</td><td>واحد نمایشی در تنظیمات؛ تبدیل ثابت ×۱۰ با هشدار صریح UI هنگام تغییر واحد (جلوگیری از خطای ضریب ۱۰)؛ فرمت سه‌رقبی با جداکننده فارسی «،»</td></tr>
+    <tr><td>RTL</td><td>رابط کاربری فارسی و RTL (منبع)</td><td>supportsRtl؛ آینه‌سازی آیکن‌های جهت‌دار؛ اعداد در متن فارسی با جهت صحیح (bidi)؛ فرمت تاریخ «۱۴۰۴/۰۹/۰۶»</td></tr>
+    <tr><td>اعداد</td><td>اعداد فارسی در UI</td><td>ورودی کیبورد عددی؛ نمایش فارسی/انگلیسی قابل انتخاب در تنظیمات</td></tr>
+    <tr><td>فونت</td><td>خوانایی بالا</td><td>Vazirmatn باندل‌شده؛ اندازه‌پویا (fontScale) بدون شکستن چیدمان</td></tr>
+  </table>
+  <div class="note red"><b>تست اجباری مسیرهای حساس شمسی:</b> تکرار ماهانه در ماه‌های ۳۱ روزه/اسفند (مثلاً «۳۰ اسفند»)، مرز سال، بازه‌های گزارش بین‌سالی، یادآوری سررسید در اسفند/نوروز.</div>
+</div>
+
+<!-- ================= 11 ================= -->
+<div class="page">
+  <h1 class="sec">۱۱. امنیت، حریم خصوصی و پشتیبان‌گیری</h1>
+  <h2>۱۱.۱ اصول (استخراج از منبع: بخش‌های ۶ و ۷)</h2>
+  <ul>
+    <li>«اطلاعات مالی کاربر نباید به ابزار تبلیغاتی تبدیل شود؛ حتی در نسخه رایگان، اعتماد و محرمانگی بخشی از ارزش محصول است.» — بدون هیچ SDK تبلیغاتی/رهگیری شخص ثالث بدون رضایت.</li>
+    <li>Security stack منبع: Android Keystore + Encryption.</li>
+  </ul>
+  <h2>۱۱.۲ الزامات فاز ۱</h2>
+  <table>
+    <tr><th>#</th><th>الزام</th></tr>
+    <tr><td>1</td><td>DB و فایل‌های پیوست با کلید Keystore (StrongBox در صورت وجود) رمزنگاری شوند (SQLCipher یا رمزنگاری لایه فایل — انتخاب پیاده‌ساز با ثبت در ADR)</td></tr>
+    <tr><td>2</td><td>قفل PIN(۴–۶)/الگو/بیومتریک با BiometricPrompt؛ قفل خودکار در پس‌زمینه؛ تلاش‌های ناموفق → افزایش تأخیر</td></tr>
+    <tr><td>3</td><td>پشتیبان محلی: فایل تک‌پارچه رمزنگاری‌شده با رمز منتخب کاربر + تست بازیابی (بازیابی بدون موفقیت تست = ناقص)؛ خروجی CSV بدون پیوست‌های تصویری</td></tr>
+    <tr><td>4</td><td>اندازه‌گیری‌ها/کرش: Crashlytics یا گزینه بدون-شخص-ثالث (Decision Q4)؛ داده‌های مالی هرگز در لاگ ثبت نشوند (Redaction در Logger)</td></tr>
+    <tr><td>5</td><td>Privacy policy و صفحه «چه داده‌ای کجا می‌رود» داخل اپ؛ دستگاه‌محوری فاز ۱ یعنی همه‌چیز روی دستگاه می‌ماند</td></tr>
+    <tr><td>6</td><td>Flag <span class="mono">FLAG_SECURE</span> برای جلوگیری از اسکرین‌شات در صفحات مالی (قابل خاموش کردن)</td></tr>
+  </table>
+</div>
+
+<!-- ================= 12 ================= -->
+<div class="page">
+  <h1 class="sec">۱۲. الزامات غیرعملکردی، تست و پذیرش</h1>
+  <h2>۱۲.۱ الزامات غیرعملکردی</h2>
+  <table>
+    <tr><th>حوزه</th><th>هدف</th></tr>
+    <tr><td>راه‌اندازی سرد</td><td>اولین رندر داشبورد ≤ ۲ ثانیه روی گوشی میان‌رده (کلید: پرهیز از seed سنگین در مسیر launch)</td></tr>
+    <tr><td>ثبت تراکنش</td><td>≤ ۳ لمس، commit ≤ ۱۵۰ms محسوس (optimistic UI + نوشتن اتمیک)</td></tr>
+    <tr><td>فهرست‌ها</td><td>۱۰٬۰۰۰ تراکنش اسکرول روان (Paging 3)</td></tr>
+    <tr><td>پایداری</td><td>ANR صفر در مسیرهای مالی؛ هر write-path با تراکنش DB اتمیک</td></tr>
+    <tr><td>آفلاین</td><td>صددرصد عملیات فاز ۱ بدون اینترنت (اصل Offline First منبع)</td></tr>
+    <tr><td>دقت</td><td>صفر اختلاف موجودی در نتیجه‌گیری دوبل؛ تست‌های property-based روی موتور مالی</td></tr>
+  </table>
+  <h2>۱۲.۲ استراتژی تست</h2>
+  <ul>
+    <li><b>Unit (پشتوانه اصلی):</b> موتور دوبل (توازن، سند اصلاحی، voiding)، Money، تقویم شمسی (کبیسه/۳۰ اسفند/مرز سال)، تسویه چندمرحله‌ای، entitlement gates، تکرارشونده (catch-up).</li>
+    <li><b>Instrumented:</b> Migration های Room، قفل بیومتریک، نوتیفیکیشن یادآوری، WorkManager scheduling.</li>
+    <li><b>UI (Compose):</b> جریان‌های کلیدی: first-run → ساخت حساب → ثبت درآمد/هزینه/انتقال → تسویه طلب → گزارش.</li>
+    <li><b>Property-based:</b> n تراکنش تصادفی → Σledger همیشه توازن؛ موجودی هر حساب = opening + Σ (از journal استخراج‌شده).</li>
+    <li><b>Seed داده تست:</b> dataset شمسی ۱۴۰۳–۱۴۰۴ برای توسعه و دمو.</li>
+  </ul>
+  <h2>۱۲.۳ معیار پذیرش فاز ۱ (Definition of Done)</h2>
+  <ol>
+    <li>همه AC های بخش ۴ سبز؛ ۴ اصل معماری منبع (Offline First، Financial Accuracy، Audit Trail، Data Integrity) با تست اثبات‌شده.</li>
+    <li>پوشش تست واحد موتور مالی و تاریخ ≥ ۹۰٪؛ مجموع تست‌ها سبز در CI.</li>
+    <li>موجودی دوبل روی dataset تصادفی ۵۰ هزار تراکنش بدون شکست.</li>
+    <li>پشتیبان‌گیری/بازیابی موفق روی ۲ دستگاه واقعی؛ قفل PIN/بیومتریک فعال.</li>
+    <li>Release build (R8) با اندازه APK ≤ ۲۵MB و بدون خطای Play Console pre-launch.</li>
+  </ol>
+</div>
+
+<!-- ================= 13 ================= -->
+<div class="page">
+  <h1 class="sec">۱۳. نقشه راه توسعه و معیار خروج هر فاز</h1>
+  <p>ترتیب منبع (بخش ۸ نقشه راه): «به‌جای ساخت یک محصول بسیار بزرگ در نسخه اول» — با افزودن معیار خروج برای کنترل ایجنت.</p>
+  <table>
+    <tr><th>فاز</th><th>محتوا (منبع)</th><th>معیار خروج</th></tr>
+    <tr><td>۱ Financial Core <span class="tag p1">اولویت بسیار بالا</span></td><td>حساب‌ها و کیف پول‌ها، درآمد و هزینه، دسته‌بندی‌ها، اشخاص و بدهی‌ها، داشبورد و گزارش پایه، پایگاه داده و موتور مالی</td><td>DoD بخش ۱۲.۳</td></tr>
+    <tr><td>۲ Commercial Features</td><td>فاکتور خرید/فروش، کالا و انبار، چک، سود واقعی، PDF/Excel</td><td>چرخه کامل فروش→فاکتور→تسویه→گردش کالا روی دیتای واقعی ۱ فروشگاه پایلوت</td></tr>
+    <tr><td>۳ Cloud &amp; Monetization</td><td>حساب کاربری، همگام‌سازی، اشتراک Pro/Business، لایسنس، کاربران و دسترسی، بکاپ خودکار</td><td>Sync دو دستگاه بدون گم‌شدن تراکنش؛ خرید آزمایشی موفق در Play و بازار</td></tr>
+    <tr><td>۴ AI Accounting</td><td>OCR فاکتور، ثبت صوتی، دستیار هوشمند، تحلیل رفتار، پیش‌بینی نقدینگی</td><td>دقت استخراج MAmount/تاریخ ≥ ۹۰٪ روی نمونه فارسی؛ همه‌ی خروجی‌ها با تأیید کاربر</td></tr>
+    <tr><td>۵ Ecosystem</td><td>WooCommerce، API عمومی، نسخه وب، چند شعبه، گزارش‌های مدیریتی</td><td>یکپارچگی سفارش↔موجودی↔حساب مشتری در پایلوت فروشگاهی</td></tr>
+  </table>
+  <div class="note blue"><b>پیشنهاد منبع برای شروع تجاری:</b> پیش از توسعه سنگین فاز ۲، با ۱۰–۱۵ کاربر هدف مصاحبه و نسخه اول را در کار واقعی آزمایش کنید؛ معیار واقعی: استفاده تکرارشونده و آمادگی پرداخت.</div>
+</div>
+
+<!-- ================= 14 ================= -->
+<div class="page">
+  <h1 class="sec">۱۴. شاخص‌های موفقیت (KPI)</h1>
+  <table>
+    <tr><th>شاخص</th><th>تعریف</th><th>هدف فاز ۱→۲</th></tr>
+    <tr><td>Activation</td><td>کاربر جدید که در ۲۴ ساعت اول: ساخت حساب + ۳ تراکنش</td><td>≥ ۴۰٪ نصب</td></tr>
+    <tr><td>Retention D7 / D30</td><td>بازگشت و استفاده مجدد</td><td>D7 ≥ ۲۵٪؛ D30 ≥ ۱۲٪</td></tr>
+    <tr><td>فراوانی ثبت</td><td>میانگین تراکنش ثبت‌شده به‌ازای کاربر فعال هفتگی</td><td>≥ ۵ در هفته</td></tr>
+    <tr><td>کرش‌فرِی</td><td>کاربران بدون کرش</td><td>≥ ۹۹.۵٪</td></tr>
+    <tr><td>تبدیل Pro (فاز ۳)</td><td>درصد کاربران فعال → اشتراک پولی</td><td>≥ ۳–۵٪</td></tr>
+    <tr><td>تمدید (فاز ۳)</td><td>نرخ تمدید ماهانه/سالانه</td><td>≥ ۸۰٪ سالانه</td></tr>
+  </table>
+  <p class="small">منبع KPI مستقل نیست؛ هم‌راستا با اهداف بخش ۱.۲ و مدل درآمد بخش ۸ تعریف شده است.</p>
+</div>
+
+<!-- ================= 15 ================= -->
+<div class="page">
+  <h1 class="sec">۱۵. چک‌لیست شروع کار برای ایجنت (Sprint 0)</h1>
+  <p class="small">گام‌های عملی اول؛ هر گام خروجی قابل‌تست دارد. پیش‌فرض‌ها: Android Studio/Gradle جدید، JDK 17، Kotlin 2.x.</p>
+  <table class="check">
+    <tr><th style="width:40px">☐</th><td><b>گام ۰ — مخزن و اسکلت:</b> ساخت پروژه Gradle version-catalog با ماژول‌های بخش ۹.۲ (app, core-*, feature-*, domain-*, data-*)؛ قواعد lint (پرهیز از ktlint violations)، .editorconfig، CI ساده (build + unit test).</td></tr>
+    <tr><th>☐</th><td><b>گام ۱ — هسته common:</b> <span class="mono">Money(valueMinor: Long, currency)</span> با تست؛ <span class="mono">JalaliDate</span> (تبدیل ISO↔شمسی، کبیسه، امروز) با تست؛ Logger با redaction.</td></tr>
+    <tr><th>☐</th><td><b>گام ۲ — database:</b> طرح بخش ۵.۲ و ۵.۳ (فقط جداول MVP ساخته شوند؛ بقیه در فایل طرح Migration)؛ SQLCipher یا رمزنگاری فایل + ADR ثبت تصمیم؛ seed دسته‌ها و حساب‌های سیستمی ledger.</td></tr>
+    <tr><th>☐</th><td><b>گام ۳ — domain/accounting:</b> LedgerEngine + PostDocumentUseCase با اینوریانت‌های ۶.۳ و تست property-based؛ نگاشت‌های ۶.۲ به‌صورت تست‌های جدولی.</td></tr>
+    <tr><th>☐</th><td><b>گام ۴ — data/repository:</b> Reps: AccountsRepo، TransactionsRepo، ContactsRepo، DebtsRepo؛ همه write-path ها اتمیک + audit_log + ردیف sync_ops.</td></tr>
+    <tr><th>☐</th><td><b>گام ۵ — feature/designsystem:</b> تم (روشن/تاریک)، تایپوگرافی Vazirmatn، BottomSheet ثبت، فرم مبلغ (کیبورد عددی + فرمت سه‌رقبی)، تقویم شمسی picker، کامپوننت کارت و نمودار (دونات/میله با معادل متنی).</td></tr>
+    <tr><th>☐</th><td><b>گام ۶ — feature screens:</b> First-run onboarding (F-01 AC6) → داشبورد → لیست تراکنش‌ها → ثبت/ویرایش → حساب‌ها → اشخاص/بدهی → گزارش‌ها → تنظیمات؛ Navigation type-safe.</td></tr>
+    <tr><th>☐</th><td><b>گام ۷ — پس‌زمینه:</b> WorkManager: اجرای recurring_rules (با catch-up)، یادآوری سررسید debts، پشتیبان خودکار محلی.</td></tr>
+    <tr><th>☐</th><td><b>گام ۸ — امنیت:</b> قفل PIN/بیومتریک (Keystore)، FLAG_SECURE، رمزنگاری پیوست‌ها.</td></tr>
+    <tr><th>☐</th><td><b>گام ۹ — خروجی/پشتیبان:</b> CSV گزارش‌ها؛ بکاپ/بازیابی رمزنگاری‌شده با تست بازیابی.</td></tr>
+    <tr><th>☐</th><td><b>گام ۱۰ — entitlement stub:</b> لایه FeatureGate با پلن Free ثابت (فاز ۱) تا اتصال Billing در فاز ۳ بدون تغییر کد UI.</td></tr>
+    <tr><th>☐</th><td><b>گام ۱۱ — QA:</b> اجرای ۱۲.۲ روی dataset شمسی ۱۴۰۳–۱۴۰۴؛ تکمیل DoD ۱۲.۳؛ گزارش پذیرش کوتاه با نتایج معیارها.</td></tr>
+  </table>
+  <div class="ok"><b>قاعده توقف/تصمیم ایجنت:</b> اگر در گام‌ها به نکته‌ای رسید که در این سند پاسخ ندارد و در «سؤالات باز» (بخش ۱۶) هم نیست، با پیش‌فرض ساده‌ترین گزینه سازگار با اصول بخش ۶ جلو بروید و تصمیم را در فایل <span class="mono">ADR.md</span> (یک ردیف: تاریخ/موضوع/انتخاب/چرا) ثبت کنید.</div>
+</div>
+
+<!-- ================= 16 ================= -->
+<div class="page">
+  <h1 class="sec">۱۶. سؤالات باز و تصمیمات نیازمند تأیید کاربر</h1>
+  <table>
+    <tr><th>#</th><th>سؤال</th><th>گزینه‌ها</th><th>پیش‌فرض تا تأیید</th></tr>
+    <tr><td>Q1</td><td>بک‌اند فاز ۳: Ktor یا Spring Boot؟</td><td>Ktor (سبک، Kotlin بومی) / Spring Boot (اکوسیستم بزرگ‌تر)</td><td>Ktor — با امکان تغییر چون کلاینت Offline-First است</td></tr>
+    <tr><td>Q2</td><td>رمزنگاری DB</td><td>SQLCipher / Encrypted File + Keystore</td><td>SQLCipher (بالغ‌تر برای جستجوی رمزنگاری‌شده)</td></tr>
+    <tr><td>Q3</td><td>قیمت اشتراک Pro/Business (تومان/ماه و سالانه)</td><td>—</td><td>در فاز ۱ تعیین نمی‌شود؛ لانچ آزمایشی فاز ۲ با A/B</td></tr>
+    <tr><td>Q4</td><td>سرویس کرش/تحلیل</td><td>Crashlytics / سرویس بدون شخص ثالث</td><td>Crashlytics فقط با رضایت کاربر (صفحه رضایت در اولین اجرا)</td></tr>
+    <tr><td>Q5</td><td>نام نهایی محصول و هویت بصری (لوگو/رنگ برند)</td><td>—</td><td>Accountix + تم پیش‌فرض M3 تا تصمیم کاربر</td></tr>
+    <tr><td>Q6</td><td>تأیید سه پیش‌فرض D1–D3 (بخش ۳)</td><td>تأیید یا تغییر</td><td>گزینه ج/د/ج (توصیه صریح منبع)</td></tr>
+  </table>
+</div>
+
+<!-- ================= 17 ================= -->
+<div class="page">
+  <h1 class="sec">۱۷. ضمیمه A — خلاصه مکالمه منبع</h1>
+  <p class="small">منبع: فایل «احوالپرسی دوستانه.html» ذخیره‌شده از ChatGPT در همین پوشه (۲ پیام: سؤال کاربر + پاسخ کامل دستیار در ۱۰ بخش). خلاصه ساختارمند به‌عنوان مرجع ردیابی (Traceability):</p>
+  <table>
+    <tr><th>بخش منبع</th><th>محتوا</th><th>انتقال به این سند</th></tr>
+    <tr><td>۰ مقدمه</td><td>پلتفرم مالی شخصی/کسب‌وکاری؛ ماژولار؛ امکانات پیشرفته در نسخه پولی</td><td>§۱، §۸</td></tr>
+    <tr><td>۱ Core Accounting</td><td>داشبورد، تراکنش‌ها، حساب‌ها/کیف پول، اشخاص/بدهکاران</td><td>§۴ (F-01 تا F-05)</td></tr>
+    <tr><td>۲ امکانات حرفه‌ای کسب‌وکار</td><td>فاکتور خرید/فروش، کالا، سود واقعی، چک، مالیات، حقوق، دوبل، گزارش‌ها؛ «دوبل از ابتدا در معماری»</td><td>§۶، §۷.۱</td></tr>
+    <tr><td>۳ هوش مصنوعی</td><td>دستیار مکالمه‌ای، OCR عکس، تحلیل رفتار، ثبت صوتی، دستور متنی؛ «AI ثبت قطعی ممنوع»</td><td>§۷.۳</td></tr>
+    <tr><td>۴ تجربه کاربری حرفه‌ای</td><td>شمسی/میلادی، تومان/ریال، RTL، ویجت، میانبر، اعلان، خروجی، بکاپ، سینک، بیومتریک، آفلاین، اکسل، چند کسب‌وکار</td><td>§۴.۷، §۱۰، §۱۱</td></tr>
+    <tr><td>۵ ماژول‌های تجاری</td><td>انبارداری، فروش، خرید، صندوق، چک، حسابداری، گزارش، کاربران، کسب‌وکار، API + WooCommerce</td><td>§۷.۱، §۷.۴</td></tr>
+    <tr><td>۶ درآمدزایی</td><td>Freemium؛ Free/Pro/Business/AI Credits + کانال‌های مکمل؛ منع تبلیغات</td><td>§۸</td></tr>
+    <tr><td>۷ معماری فنی</td><td>جدول پشته + درخت ماژول + ۴ اصل (Offline First، Financial Accuracy، Audit Trail، Data Integrity)</td><td>§۵، §۶.۳، §۹</td></tr>
+    <tr><td>۸ نقشه راه</td><td>فازهای ۱–۵</td><td>§۷، §۱۳</td></tr>
+    <tr><td>۹ هویت محصول</td><td>نرم‌افزار حسابداری مدرن نه Expense Tracker؛ ۳ امضای محصول</td><td>§۱.۱، §۲.۲</td></tr>
+    <tr><td>۱۰ سه تصمیم باز</td><td>بازار هدف / مخاطب / رویکرد امکانات — توصیه: گزینه سوم هر سه</td><td>§۳ (D1–D3)</td></tr>
+  </table>
+  <div class="note"><b>تاریخچه نسخه سند:</b> v1.0 — امروز (تقویم کاربر)؛ نگارش اولیه بر اساس مکالمه منبع؛ پیش‌فرض‌های D1–D3 و Q1–Q6 تا تأیید کاربر موقت‌اند.</div>
+</div>
+
+
+
+<!-- ================= 18 UI DESIGN BIBLE ================= -->
+<div class="page">
+<h1 class="sec">۱۸. کتابچه طراحی UI/UX و Design System — الزام اجرایی</h1>
+<div class="note red"><b>قانون قطعی:</b> این بخش مرجع نهایی ظاهر محصول است. ایجنت حق ندارد صرفاً با اتکا به سلیقه شخصی یا کامپوننت‌های پیش‌فرض Material 3 ظاهر را طراحی کند. تمام صفحات باید از توکن‌ها و الگوهای همین بخش پیروی کنند. خروجی باید محصولی ممتاز، آرام، مدرن، خوانا و سریع باشد؛ نه یک داشبورد شلوغ یا مجموعه‌ای از کارت‌های شیشه‌ای.</div>
+<h2>۱۸.۱ جهت هنری و هویت بصری</h2>
+<p><b>سبک اصلی:</b> Modern Fintech / Quiet Luxury + Soft Glassmorphism + Editorial Minimalism. ترکیب حس اعتماد یک محصول مالی حرفه‌ای با لطافت بصری یک اپلیکیشن مدرن. الهام بصری: اپلیکیشن‌های مالی ممتاز، داشبوردهای مینیمال، لایه‌های نیمه‌شفاف و سطوح عمیق اما خلوت.</p>
+<ul>
+<li><b>شخصیت:</b> قابل اعتماد، دقیق، آرام، هوشمند، حرفه‌ای، صمیمی و بدون اغراق.</li>
+<li><b>ترکیب‌بندی:</b> فضای خالی کافی، سلسله‌مراتب واضح، تیترهای کوتاه، اعداد مالی برجسته، جزئیات ثانویه کم‌رنگ.</li>
+<li><b>فرم:</b> گوشه‌های نرم، خطوط ظریف، مرزبندی کم‌کنتراست، سایه‌های چندلایه و گرادیان‌های محدود.</li>
+<li><b>ممنوع:</b> نئونی و اشباع بیش از حد، گرادیان در همه اجزا، blur سنگین، متن کم‌کنتراست، کارت‌های تو در تو، آیکن‌های ناهمگون و انیمیشن‌های نمایشی.</li>
+</ul>
+<h2>۱۸.۲ سیستم تم‌ها</h2>
+<table><tr><th>تم</th><th>رفتار</th><th>الزام</th></tr>
+<tr><td>روشن (Light)</td><td>پس‌زمینه گرم و روشن، سطوح سفید/شیری، سایه‌های نرم، متن ذغالی</td><td>تم پیش‌فرض نصب اولیه</td></tr>
+<tr><td>تاریک (Dark)</td><td>پس‌زمینه سرمه‌ای-ذغالی، سطوح لایه‌ای، خطوط مرزی ظریف، متن روشن</td><td>طراحی مستقل؛ صرفاً معکوس رنگ تم روشن نباشد</td></tr>
+<tr><td>سیستم (System)</td><td>پیروی از تنظیم سیستم عامل</td><td>گزینه قابل انتخاب در تنظیمات</td></tr>
+<tr><td>Accent packs</td><td>در آینده امکان انتخاب رنگ تأکیدی از چند پالت محدود</td><td>در MVP فقط پالت پیش‌فرض؛ معماری توکن‌محور</td></tr></table>
+<h2>۱۸.۳ پالت رنگی پایه — توکن‌های دقیق</h2>
+<p>رنگ‌ها باید در یک منبع واحد مانند <code>Color.kt</code> و سپس در <code>MaterialTheme</code> تعریف شوند. استفاده از Hex پراکنده در Composable ممنوع است.</p>
+<table><tr><th>توکن</th><th>Light</th><th>Dark</th><th>کاربرد</th></tr>
+<tr><td>Primary</td><td><span class="mono">#5267D8</span></td><td><span class="mono">#91A0FF</span></td><td>اکشن اصلی، لینک، انتخاب فعال</td></tr>
+<tr><td>Primary Container</td><td><span class="mono">#E9ECFF</span></td><td><span class="mono">#252F63</span></td><td>سطوح انتخاب‌شده</td></tr>
+<tr><td>Secondary</td><td><span class="mono">#68758E</span></td><td><span class="mono">#AAB5CA</span></td><td>اکشن‌های ثانویه</td></tr>
+<tr><td>Accent / Teal</td><td><span class="mono">#20A995</span></td><td><span class="mono">#55D6BD</span></td><td>تأیید، جریان مثبت و نمودار مکمل</td></tr>
+<tr><td>Background</td><td><span class="mono">#F5F6FA</span></td><td><span class="mono">#0D111B</span></td><td>پس‌زمینه اصلی</td></tr>
+<tr><td>Surface</td><td><span class="mono">#FFFFFF</span></td><td><span class="mono">#151C29</span></td><td>کارت‌ها و پنل‌ها</td></tr>
+<tr><td>Surface Elevated</td><td><span class="mono">#FFFFFF</span></td><td><span class="mono">#1C2636</span></td><td>Bottom sheet و منو</td></tr>
+<tr><td>Surface Variant</td><td><span class="mono">#ECEFF5</span></td><td><span class="mono">#222C3C</span></td><td>ورودی‌ها و سطوح کم‌اهمیت</td></tr>
+<tr><td>Text Primary</td><td><span class="mono">#182033</span></td><td><span class="mono">#F2F4FA</span></td><td>متن اصلی</td></tr>
+<tr><td>Text Secondary</td><td><span class="mono">#697386</span></td><td><span class="mono">#A0AABD</span></td><td>توضیحات و متادیتا</td></tr>
+<tr><td>Outline</td><td><span class="mono">#DDE2EC</span></td><td><span class="mono">#303B4D</span></td><td>خطوط و مرزها</td></tr>
+<tr><td>Income</td><td><span class="mono">#16866F</span></td><td><span class="mono">#55C9A9</span></td><td>واریز/درآمد؛ همراه با آیکن و برچسب</td></tr>
+<tr><td>Expense</td><td><span class="mono">#D65B68</span></td><td><span class="mono">#FF8290</span></td><td>برداشت/هزینه؛ همراه با آیکن و برچسب</td></tr>
+<tr><td>Warning</td><td><span class="mono">#B7791F</span></td><td><span class="mono">#F2C46D</span></td><td>نیازمند بررسی</td></tr>
+<tr><td>Error</td><td><span class="mono">#C83F52</span></td><td><span class="mono">#FF7184</span></td><td>خطا و عملیات ناموفق</td></tr></table>
+<div class="note blue">رنگ درآمد و هزینه نباید تنها راه انتقال معنا باشد؛ آیکن، متن «واریز/برداشت» و جهت جریان نیز باید نمایش داده شوند تا برای کوررنگی قابل فهم باشد. در تم تاریک، کنتراست متن و اعداد مالی باید در تمام سطوح بررسی شود.</div>
+<h2>۱۸.۴ گلس‌مورفیسم — قواعد دقیق و محدود</h2>
+<p>گلس‌مورفیسم امضای بصری محصول است، اما فقط برای سطوحی که لایه‌بندی و اهمیت آن را توجیه می‌کنند. شیشه‌ای کردن همه کارت‌ها ممنوع است؛ این کار خوانایی، عملکرد و حس اعتماد مالی را کاهش می‌دهد.</p>
+<table><tr><th>جزء</th><th>قاعده ظاهری</th><th>شدت</th></tr>
+<tr><td>Hero Balance Card</td><td>سطح نیمه‌شفاف با tint رنگ Primary، گرادیان بسیار نرم، border سفید/روشن با opacity کم، سایه عمیق و blur پس‌زمینه محدود</td><td>زیاد، تنها یک سطح شاخص در صفحه</td></tr>
+<tr><td>Floating Bottom Bar / Navigation</td><td>سطح شیشه‌ای با پس‌زمینه blur شده، مرز ظریف و انتخاب فعال واضح</td><td>متوسط</td></tr>
+<tr><td>Modal / Bottom Sheet</td><td>سطح مات و خوانا با شفافیت بسیار کم؛ محتوای فرم باید واضح باشد</td><td>کم تا متوسط</td></tr>
+<tr><td>Transaction rows</td><td>سطح مات و ساده؛ hover/pressed state ظریف</td><td>بدون blur</td></tr>
+<tr><td>Charts</td><td>سطح ساده؛ فقط tooltip یا highlight می‌تواند شیشه‌ای باشد</td><td>بدون blur دائمی</td></tr></table>
+<ul>
+<li>Blur باید پشت سطح باشد و هیچ‌گاه زیر متن ریز، اعداد یا فیلدهای ورودی قرار نگیرد.</li>
+<li>در Android، blur واقعی فقط در APIهای پشتیبانی‌شده و با fallback قابل اتکا استفاده شود؛ در دستگاه ضعیف یا حالت کاهش انیمیشن، از tint نیمه‌شفاف و border استفاده شود.</li>
+<li>مقادیر پیشنهادی: radius کارت 20–24dp، پنل کوچک 16–18dp، bottom sheet بالا 28dp؛ border یک dp با alpha حدود 8–14٪؛ blur محدود و غیرضروری نبودن آن در مسیر بحرانی.</li>
+<li>سایه‌ها باید نرم و کوتاه باشند؛ از shadow سیاه سنگین یا چند سایه اغراق‌آمیز پرهیز شود.</li>
+</ul>
+<h2>۱۸.۵ تایپوگرافی و زبان</h2>
+<ul>
+<li>فونت اصلی: Vazirmatn، فایل‌های محلی در پروژه؛ عدم وابستگی به CDN یا دانلود فونت در زمان اجرا.</li>
+<li>اعداد مالی: ترجیحاً tabular numerals برای جلوگیری از پرش رقم‌ها؛ قالب نمایش با جداکننده هزارگان.</li>
+<li>سلسله‌مراتب پیشنهادی: Display Balance 28–34sp / Headline 22–24sp / Title 16–18sp / Body 14–16sp / Caption 11–12sp.</li>
+<li>وزن‌ها: Regular برای متن، Medium برای برچسب‌ها، SemiBold/Bold برای عنوان و ارقام برجسته.</li>
+<li>RTL واقعی: ترتیب آیکن، فلش، نمودار، اسکرول، فیلد و متن باید در حالت RTL تست شود؛ صرفاً textAlign=Right کافی نیست.</li>
+<li>متن‌های مالی باید دقیق و بی‌ابهام باشند: «موجودی کل»، «درآمد این ماه»، «هزینه این ماه»، «مانده حساب»؛ واحد ریال/تومان همیشه روشن باشد.</li>
+</ul>
+<h2>۱۸.۶ گرید، فاصله‌گذاری و شکل اجزا</h2>
+<table><tr><th>Token</th><th>مقدار</th><th>کاربرد</th></tr>
+<tr><td>Spacing</td><td>4 / 8 / 12 / 16 / 20 / 24 / 32dp</td><td>فاصله‌های استاندارد؛ مضارب 4</td></tr>
+<tr><td>Screen horizontal padding</td><td>20dp (حداقل 16dp در عرض محدود)</td><td>حاشیه صفحه</td></tr>
+<tr><td>Card radius</td><td>20dp</td><td>کارت‌های اصلی</td></tr>
+<tr><td>Input radius</td><td>14dp</td><td>ورودی‌ها و فیلترها</td></tr>
+<tr><td>Button height</td><td>52–56dp</td><td>اکشن اصلی</td></tr>
+<tr><td>Touch target</td><td>حداقل 48×48dp</td><td>تمام کنترل‌های تعاملی</td></tr>
+<tr><td>List row</td><td>72–84dp بسته به محتوا</td><td>تراکنش‌ها و حساب‌ها</td></tr></table>
+<h2>۱۸.۷ معماری ناوبری و نقشه صفحات</h2>
+<p>ناوبری اصلی با NavigationBar شناور/نیمه‌شفاف و حداکثر ۴ مقصد اصلی باشد؛ مقصدهای فرعی در منو یا صفحه بیشتر. برچسب و آیکن همیشه با هم نمایش داده شوند.</p>
+<table><tr><th>صفحه</th><th>محتوای اصلی</th><th>اکشن شاخص</th></tr>
+<tr><td>خانه / نمای کلی</td><td>سلام و تاریخ، کارت موجودی، درآمد/هزینه، نمودار خلاصه، آخرین تراکنش‌ها، هشدارهای ضروری</td><td>ثبت سریع + افزودن تراکنش</td></tr>
+<tr><td>تراکنش‌ها</td><td>لیست گروه‌بندی‌شده بر اساس روز، فیلتر حساب/نوع/دسته، جست‌وجو</td><td>افزودن و فیلتر</td></tr>
+<tr><td>حساب‌ها</td><td>کارت حساب با لوگو/رنگ بانک، شماره ماسک‌شده، مانده و تراکنش‌های مرتبط</td><td>اتصال منبع پیامکی/افزودن حساب</td></tr>
+<tr><td>گزارش‌ها</td><td>نمودار درآمد/هزینه، دسته‌بندی، روند زمانی، انتخاب بازه</td><td>تغییر بازه و خروجی</td></tr>
+<tr><td>بیشتر/تنظیمات</td><td>اشخاص، بدهی/طلب، مدیریت پیامک بانکی، امنیت، تم، پشتیبان‌گیری</td><td>تنظیمات و مدیریت</td></tr></table>
+<h2>۱۸.۸ مشخصات اجزای کلیدی</h2>
+<ul>
+<li><b>Balance Hero:</b> مبلغ کل با واحد، امکان مخفی‌سازی، نشانگر تغییر نسبت به بازه قبلی، اکشن جزئیات؛ نباید چند KPI نامرتبط در آن فشرده شود.</li>
+<li><b>Quick Actions:</b> واریز، برداشت، انتقال؛ سه اکشن واضح با آیکن یک‌دست و رنگ معنایی.</li>
+<li><b>Transaction Item:</b> آیکن دسته، عنوان، حساب/زمان، مبلغ با علامت + یا − و نوع تراکنش؛ لمس کل ردیف و منوی بیشتر مجزا.</li>
+<li><b>Form:</b> مبلغ بزرگ و در دسترس، صفحه‌کلید عددی، نوع تراکنش، حساب، دسته، تاریخ شمسی، یادداشت؛ فیلدهای ضروری ابتدا.</li>
+<li><b>Charts:</b> برچسب و legend فارسی، tooltip با مقدار دقیق، رنگ قابل تشخیص در هر دو تم، امکان نمایش داده بدون وابستگی به رنگ.</li>
+<li><b>Empty / Loading / Error:</b> برای هر صفحه طراحی اختصاصی، skeleton کوتاه، پیام خالی همراه CTA، خطا با امکان retry؛ صفحه سفید یا spinner نامحدود ممنوع.</li>
+</ul>
+<h2>۱۸.۹ حرکت و بازخورد</h2>
+<ul>
+<li>حرکت‌ها کوتاه و هدفمند: 150–220ms برای تعامل، 220–300ms برای ورود/خروج پنل؛ easing استاندارد و بدون spring اغراق‌آمیز.</li>
+<li>انیمیشن عدد موجودی فقط پس از ثبت موفق و با احترام به تنظیم Reduce Motion؛ در هر recomposition نباید دوباره اجرا شود.</li>
+<li>بازخورد ثبت موفق، خطا، undo در عملیات مجاز، pressed state و progress در عملیات زمان‌بر ضروری است.</li>
+<li>هیچ انیمیشنی نباید ثبت تراکنش، اسکرول لیست یا باز شدن صفحه را کند کند.</li>
+</ul>
+<h2>۱۸.۱۰ دسترس‌پذیری و تطبیق</h2>
+<ul>
+<li>پشتیبانی فونت بزرگ سیستم، TalkBack، semantics مناسب، focus order و کنتراست قابل قبول.</li>
+<li>عرض‌های 360، 390، 412 و تبلت تست شود؛ صفحه نباید به یک اندازه خاص وابسته باشد.</li>
+<li>در landscape، split screen و کیبورد باز، فرم‌ها و bottom sheet نباید زیر صفحه‌کلید پنهان شوند.</li>
+<li>تم و اندازه متن باید بدون restart کامل برنامه اعمال شوند؛ وضعیت انتخاب کاربر پایدار بماند.</li>
+</ul>
+<h2>۱۸.۱۱ نمونه وایرفریم مرجع داشبورد</h2>
+<div style="background:#F5F6FA;border:1px solid #DDE2EC;border-radius:24px;padding:16px;color:#182033;max-width:520px;margin:12px auto">
+<div style="display:flex;justify-content:space-between;align-items:center"><b>سلام، وقت بخیر</b><span style="font-size:9pt;color:#697386">پنجشنبه ۶ آذر</span></div>
+<div style="background:linear-gradient(135deg,#5267D8,#7888EA);color:white;border-radius:22px;padding:20px;margin-top:14px;box-shadow:0 12px 28px #5267D833"><div style="font-size:10pt;opacity:.85">موجودی کل حساب‌ها</div><div style="font-size:24pt;font-weight:700;margin:8px 0">۱۲۵٬۸۰۰٬۰۰۰ <small style="font-size:11pt">تومان</small></div><div style="font-size:9pt;opacity:.8">+ ۸٫۴٪ نسبت به ماه قبل</div></div>
+<div style="display:flex;gap:8px;margin:14px 0"><div style="flex:1;background:#E8F5F1;border-radius:16px;padding:12px"><small style="color:#16866F">درآمد این ماه</small><div style="font-weight:700;color:#16866F">۴۲٬۵۰۰٬۰۰۰</div></div><div style="flex:1;background:#FBEDEF;border-radius:16px;padding:12px"><small style="color:#D65B68">هزینه این ماه</small><div style="font-weight:700;color:#D65B68">۱۸٬۲۰۰٬۰۰۰</div></div></div>
+<div style="background:white;border:1px solid #E5E8F0;border-radius:18px;padding:14px"><b>آخرین تراکنش‌ها</b><div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #EEF0F5"><span>خرید فروشگاهی</span><b style="color:#D65B68">− ۸۵۰٬۰۰۰</b></div><div style="display:flex;justify-content:space-between;padding:12px 0"><span>واریز حقوق</span><b style="color:#16866F">+ ۲۵٬۰۰۰٬۰۰۰</b></div></div>
+<div style="display:flex;justify-content:space-around;background:#FFFFFFD9;border:1px solid #DDE2EC;border-radius:18px;padding:12px;margin-top:14px;color:#5267D8;font-size:9pt"><b>خانه</b><span>تراکنش‌ها</span><span>حساب‌ها</span><span>گزارش‌ها</span></div>
+</div>
+<div class="note">این وایرفریم فقط برای تثبیت چیدمان و سلسله‌مراتب است؛ پیاده‌سازی نهایی باید با Compose، RTL واقعی، پالت بالا و حالت تاریک نیز طراحی شود.</div>
+</div>
+
+
+<!-- ================= 18.12 EXPANDED UI/UX ================= -->
+<div class="page">
+<h1 class="sec">۱۸.۱۲ استاندارد اجرایی تکمیلی UI/UX — نسخه تولیدی</h1>
+<div class="note blue"><b>الزام:</b> این بخش مکمل §۱۸.۱ تا §۱۸.۱۱ است و در موارد جزئی‌تر بر توضیحات کلی قبلی اولویت دارد. UI باید در Compose واقعی پیاده‌سازی شود؛ تصویر mockup یا صفحه ایستا به‌تنهایی تحویل قابل قبول نیست.</div>
+
+<h2>۱۸.۱۲.۱ اصول طراحی تجربه</h2>
+<ul>
+<li><b>Financial clarity first:</b> موجودی، مبلغ، واحد پول، تاریخ، نوع رویداد و حساب مرتبط باید در نگاه اول قابل تشخیص باشند.</li>
+<li><b>Progressive disclosure:</b> فرم اولیه ساده بماند؛ فیلدهای پیشرفته مانند برچسب، پیوست، شخص، تکرار و توضیح در بخش اختیاری/بازشونده باشند.</li>
+<li><b>One dominant action:</b> هر صفحه فقط یک CTA اصلی داشته باشد؛ اکشن‌های ثانویه از نظر بصری ضعیف‌تر باشند.</li>
+<li><b>Calm density:</b> داشبورد اطلاعات کافی ارائه کند، اما از کارت‌های متعدد، نمودارهای تزئینی و اعداد بدون معنا پرهیز شود.</li>
+<li><b>Predictability:</b> جایگاه ناوبری، دکمه بازگشت، فیلترها و اکشن اصلی در تمام صفحات سازگار باشد.</li>
+<li><b>Trust:</b> عملیات مالی حساس قبل از commit خلاصه روشن داشته باشند؛ موفقیت، خطا و وضعیت در انتظار باید از هم متمایز باشند.</li>
+</ul>
+
+<h2>۱۸.۱۲.۲ زبان بصری گلس‌مورفیسم مدرن</h2>
+<p>جهت هنری نهایی: <b>Premium Soft Glass / Layered Fintech / Quiet Luxury</b>. گلس‌مورفیسم باید با لایه‌بندی، نور محیطی نرم، شفافیت کنترل‌شده، مرزهای روشن و عمق کم ایجاد شود؛ نه با blur سنگین روی همه عناصر.</p>
+<table>
+<tr><th>لایه</th><th>مشخصات بصری</th><th>قواعد استفاده</th></tr>
+<tr><td>Canvas</td><td>پس‌زمینه ساده و عمیق با tint بسیار ظریف یا لکه‌های نوری ثابت</td><td>بدون انیمیشن دائمی گرادیان؛ تزئینات نباید پشت متن قرار گیرند</td></tr>
+<tr><td>Glass Primary</td><td>سطح نیمه‌شفاف، tint رنگ برند، stroke روشن ظریف، highlight لبه بالا، shadow کم‌پهن</td><td>فقط Hero Balance و یک سطح شاخص در هر صفحه</td></tr>
+<tr><td>Glass Secondary</td><td>شفافیت کمتر، border ملایم و blur بسیار محدود</td><td>Bottom navigation، منوی شناور یا پنل contextual</td></tr>
+<tr><td>Solid Surface</td><td>سطح مات با کنتراست بالا</td><td>فرم‌ها، ردیف تراکنش، جدول، اعداد و محتوای طولانی</td></tr>
+<tr><td>Modal Surface</td><td>سطح مات/نیمه‌مات با لبه نرم و جداسازی واضح از پس‌زمینه</td><td>Dialog، sheet و فرم‌های حساس؛ خوانایی بر جلوه مقدم است</td></tr>
+</table>
+<ul>
+<li>حداکثر یک لایه blur فعال و قابل مشاهده در viewport؛ blur تو در تو ممنوع.</li>
+<li>هیچ متن، عدد مالی، نمودار اصلی یا ورودی روی پس‌زمینه شلوغ/blur شده قرار نگیرد.</li>
+<li>از gradient mesh، noise texture، glow و specular highlight فقط در حد بسیار کم و ترجیحاً به‌صورت asset ثابت استفاده شود.</li>
+<li>در Light، شیشه باید روشن، تمیز و با مرز قابل تشخیص باشد؛ در Dark، از سطح ذغالی/سرمه‌ای نیمه‌شفاف با stroke روشن ظریف استفاده شود.</li>
+<li>شفافیت باید با محتوای پشت سطح تست شود؛ اگر contrast افت کرد، سطح به solid fallback تغییر کند.</li>
+<li>از افکت glass برای جدول تراکنش‌ها، فهرست‌های پرتراکم، فرم ورود مبلغ و متن‌های ریز استفاده نشود.</li>
+</ul>
+
+<h2>۱۸.۱۲.۳ توکن‌های تکمیلی Design System</h2>
+<table>
+<tr><th>گروه</th><th>توکن/قاعده</th><th>مقدار اولیه پیشنهادی</th></tr>
+<tr><td>Shape</td><td>Hero / Card / Control / Chip</td><td>24dp / 20dp / 14dp / 999dp</td></tr>
+<tr><td>Stroke</td><td>Glass border</td><td>1dp؛ alpha حدود 8–16٪ متناسب با تم</td></tr>
+<tr><td>Elevation</td><td>Card / Floating surface</td><td>سطحی و محدود؛ از سایه‌های چندگانه سنگین اجتناب شود</td></tr>
+<tr><td>Glass tint</td><td>Primary glass overlay</td><td>با توکن برند و alpha متناسب با تم؛ مقدار پراکنده در کد ممنوع</td></tr>
+<tr><td>Icon</td><td>اندازه‌های استاندارد</td><td>20dp، 24dp و 28dp؛ خانواده آیکن یکپارچه</td></tr>
+<tr><td>Grid</td><td>مبنای spacing</td><td>4dp؛ فاصله‌های 4/8/12/16/20/24/32</td></tr>
+<tr><td>Touch</td><td>حداقل ناحیه لمس</td><td>48×48dp؛ حتی اگر آیکن کوچک‌تر باشد</td></tr>
+<tr><td>Motion</td><td>زمان‌بندی پایه</td><td>طبق §۲۳؛ همه مقادیر از MotionTokens</td></tr>
+</table>
+<p>تمام توکن‌ها باید در یک DesignSystem module تعریف شوند: ColorTokens، TypographyTokens، ShapeTokens، SpacingTokens، ElevationTokens، MotionTokens و GlassTokens. استفاده از رنگ، radius، shadow یا duration جادویی در Composable ممنوع است.</p>
+
+<h2>۱۸.۱۲.۴ معماری کامپوننت‌های UI</h2>
+<p>کامپوننت‌های پایه باید مستقل از فیچر و قابل preview باشند. پیشنهاد ساختار:</p>
+<pre>core/designsystem/
+  theme/       Color.kt, Theme.kt, Typography.kt
+  tokens/      ShapeTokens.kt, Spacing.kt, Motion.kt, Glass.kt
+  surface/     GlassSurface, SolidSurface, SectionSurface
+  components/  PrimaryButton, SecondaryButton, IconButton
+               AmountText, MoneyInput, TransactionRow
+               AccountCard, BalanceHero, StatusChip
+               SearchField, FilterChip, EmptyState
+               ErrorState, LoadingSkeleton, ConfirmDialog
+  charts/      CashFlowChart, CategoryBreakdown, ChartLegend
+  preview/     LightPreviews, DarkPreviews, FontScalePreviews</pre>
+<ul>
+<li>کامپوننت‌ها باید API پایدار، پارامترهای معنایی و Preview روشن/تاریک داشته باشند.</li>
+<li>Composableهای UI فقط State را نمایش دهند؛ منطق مالی، parsing، repository و محاسبه موجودی داخل UI قرار نگیرد.</li>
+<li>برای لیست‌ها از LazyColumn/LazyRow و key پایدار استفاده شود؛ استفاده از Column برای فهرست نامحدود ممنوع.</li>
+<li>برای State از الگوی UDF و state hoisting استفاده شود؛ رویدادهای کاربر با callback به ViewModel منتقل شوند.</li>
+<li>حالت‌های loading/empty/error/content/partial-content برای هر feature به‌صورت صریح تعریف شوند.</li>
+</ul>
+
+<h2>۱۸.۱۲.۵ مشخصات صفحه‌ها و مسیرهای UX</h2>
+<table>
+<tr><th>صفحه</th><th>ساختار و محتوا</th><th>حالت‌ها و تعامل الزامی</th></tr>
+<tr><td>Onboarding</td><td>معرفی ارزش محصول، انتخاب واحد پول/تقویم، ساخت اولین فضای شخصی، ایجاد اولین حساب</td><td>قابل رد کردن بخش‌های غیرضروری؛ ذخیره پیشرفت؛ بدون درخواست زودهنگام مجوز SMS</td></tr>
+<tr><td>Dashboard</td><td>سلام و تاریخ، Hero موجودی، سه Quick Action، خلاصه درآمد/هزینه، نمودار کوتاه، آخرین تراکنش‌ها، هشدارهای ضروری</td><td>موجودی مخفی/نمایان، skeleton، empty state، refresh، navigation به جزئیات</td></tr>
+<tr><td>Transactions</td><td>جست‌وجو، فیلتر chips، گروه‌بندی روزانه، مبلغ و نوع واضح، خلاصه بازه</td><td>فیلتر ترکیبی، پاک‌کردن فیلتر، pagination، empty/error، انتخاب چندتایی در صورت پشتیبانی</td></tr>
+<tr><td>Add/Edit Transaction</td><td>نوع، مبلغ برجسته، حساب، دسته، تاریخ، توضیح؛ موارد اختیاری در بخش بیشتر</td><td>اعتبارسنجی inline، حفظ draft هنگام چرخش، keyboard-aware، خلاصه قبل از ثبت در موارد حساس</td></tr>
+<tr><td>Accounts</td><td>موجودی هر حساب، نوع حساب، نام بانک/کیف پول، شماره ماسک‌شده، وضعیت فعال</td><td>افزودن/ویرایش/بایگانی، جزئیات گردش، اتصال mapping بانکی</td></tr>
+<tr><td>Account Detail</td><td>موجودی فعلی، خلاصه گردش، فهرست تراکنش‌های مرتبط، اطلاعات حساب</td><td>بازه زمانی، فیلتر، تغییر نام/رنگ، بستن حساب با کنترل مانده</td></tr>
+<tr><td>Contacts & Debts</td><td>فهرست اشخاص، طلب/بدهی خالص، سررسیدها و سوابق تسویه</td><td>ثبت بدهی، پرداخت جزئی، تسویه کامل، یادآوری و تاریخچه</td></tr>
+<tr><td>Reports</td><td>درآمد/هزینه، روند زمانی، دسته‌بندی، جریان نقدی، مقایسه بازه</td><td>بازه شمسی، tooltip دقیق، legend، دسترسی متنی به داده نمودار، export</td></tr>
+<tr><td>SMS Center</td><td>وضعیت قابلیت، توضیح حریم خصوصی، منابع ورودی، بانک‌های فعال، mapping حساب</td><td>مجوز فقط در زمان نیاز و پس از توضیح؛ manual import همیشه در دسترس</td></tr>
+<tr><td>SMS Review Queue</td><td>متن ماسک‌شده، فرستنده، بانک احتمالی، مبلغ/جهت/مانده استخراج‌شده، confidence و دلیل ابهام</td><td>تأیید، اصلاح، رد، اتصال حساب؛ هیچ Candidate بدون تأیید وارد Ledger نشود</td></tr>
+<tr><td>Settings</td><td>ظاهر، زبان/اعداد، واحد پول، امنیت، حریم خصوصی، backup، درباره</td><td>پایداری انتخاب‌ها، توضیح اثر تنظیمات، reset با تأیید مناسب</td></tr>
+<tr><td>Backup & Restore</td><td>وضعیت آخرین بکاپ، مقصد، رمزگذاری، فضای موردنیاز</td><td>پیش‌نمایش، اعتبارسنجی فایل، هشدار overwrite، نتیجه و گزارش بازیابی</td></tr>
+</table>
+
+<h2>۱۸.۱۲.۶ جزئیات تعامل و Micro UX</h2>
+<ul>
+<li>دکمه اصلی در فرم در محل قابل دسترس انگشت و در صورت نیاز به‌صورت sticky bottom action قرار گیرد؛ محتوای فرم پشت آن پنهان نشود.</li>
+<li>در ورودی مبلغ، واحد پول همیشه نزدیک مبلغ باشد؛ جداکننده هزارگان هنگام تایپ بدون پرش cursor اعمال شود.</li>
+<li>تغییر نوع درآمد/هزینه/انتقال باید label، رنگ معنایی و فیلدهای لازم را با transition کوتاه تغییر دهد؛ اطلاعات واردشده بی‌دلیل پاک نشود.</li>
+<li>حذف، بایگانی، تسویه و عملیات حساس پیام تأیید با عنوان روشن و اثر دقیق داشته باشند؛ برای عملیات قابل Undo، snackbar دارای Undo ارائه شود.</li>
+<li>در انتظار شبکه/کار پس‌زمینه، progress قابل فهم نمایش داده شود؛ برای عملیات محلی سریع spinner تمام‌صفحه ممنوع.</li>
+<li>فرم نامعتبر باید نزدیک همان فیلد خطا نشان دهد؛ toast تنها محل نمایش خطای اعتبارسنجی نباشد.</li>
+<li>حالت offline به‌صورت غیرمزاحم نمایش داده شود؛ عملیات محلی نباید بی‌جهت غیرفعال شوند.</li>
+<li>مقادیر حساس با لمس آیکن چشم مخفی/نمایان شوند؛ وضعیت مخفی‌سازی در صفحات مالی سازگار باشد.</li>
+</ul>
+
+<h2>۱۸.۱۲.۷ خروجی طراحی و معیار پذیرش UI</h2>
+<ul>
+<li>برای تمام صفحه‌های §۱۸.۱۲.۵، Preview واقعی Light/Dark و حالت‌های content/loading/empty/error تولید شود.</li>
+<li>حداقل اندازه‌های 360×800، 390×844، 412×915dp و یک تبلت بررسی شوند.</li>
+<li>فونت سیستم 1.0x، 1.3x و 1.5x؛ RTL؛ TalkBack؛ کیبورد باز؛ landscape و split-screen بررسی شوند.</li>
+<li>هیچ متن یا عددی در GlassSurface نباید کنتراست ناکافی داشته باشد؛ در غیر این صورت به SolidSurface تبدیل شود.</li>
+<li>تمام صفحه‌ها باید از Design Tokens استفاده کنند؛ رنگ/فاصله/radius خارج از توکن‌ها باید در lint یا بازبینی شناسایی شود.</li>
+<li>اسکرین‌شات‌های قبل/بعد و UI regression برای صفحات اصلی ذخیره شوند؛ تغییرات بصری ناخواسته باید بررسی شوند.</li>
+</ul>
+</div>
+
+<!-- ================= 23 MOTION & PERFORMANCE ================= -->
+<div class="page">
+<h1 class="sec">۲۳. سیستم انیمیشن، Motion Design و Performance Budget</h1>
+<div class="note red"><b>اصل غیرقابل مذاکره:</b> محصول باید حس روان، زنده و ممتاز داشته باشد؛ اما جلوه بصری هرگز نباید به قیمت افت فریم، مصرف باتری، افزایش حافظه، تأخیر لمس یا کندی عملیات مالی تمام شود. «انیمیشن سنگین» به معنی کیفیت بصری و پیوستگی خوب است، نه محاسبات گرافیکی سنگین در هر فریم.</div>
+
+<h2>۲۳.۱ زبان حرکت</h2>
+<ul>
+<li>حرکت‌ها هدفمند، پیوسته و کوتاه باشند؛ هر animation باید به تغییر وضعیت، جهت توجه یا بازخورد معنا بدهد.</li>
+<li>از حرکت‌های نمایشی دائمی، parallax سنگین، ذرات فراوان، blur متحرک، گرادیان متحرک تمام‌صفحه و springهای بی‌مهار پرهیز شود.</li>
+<li>حرکت ورود/خروج، fade/scale/slide محدود و هماهنگ داشته باشد؛ چند حرکت بزرگ هم‌زمان در یک صفحه ممنوع.</li>
+<li>انیمیشن‌ها نباید کنترل کاربر را قفل کنند؛ کاربر بتواند سریع به صفحه بعد برود یا انیمیشن را کاهش دهد.</li>
+</ul>
+<table>
+<tr><th>نوع حرکت</th><th>بازه زمانی هدف</th><th>رفتار</th></tr>
+<tr><td>Pressed / Ripple / Toggle</td><td>80–140ms</td><td>بازخورد فوری</td></tr>
+<tr><td>Micro transition</td><td>120–180ms</td><td>تغییر کوچک حالت/انتخاب</td></tr>
+<tr><td>Screen content transition</td><td>180–240ms</td><td>fade + جابه‌جایی کوتاه</td></tr>
+<tr><td>Bottom sheet / Dialog</td><td>220–280ms</td><td>ورود/خروج کنترل‌شده</td></tr>
+<tr><td>Chart reveal</td><td>300–500ms</td><td>فقط یک بار هنگام ورود یا تغییر داده</td></tr>
+<tr><td>Success feedback</td><td>180–350ms</td><td>تأیید بصری کوتاه، بدون تأخیر در commit</td></tr>
+</table>
+<p>همه durationها باید از MotionTokens خوانده شوند. از easingهای استاندارد و قابل پیش‌بینی استفاده شود؛ spring فقط برای عناصر کوچک و با damping کنترل‌شده مجاز است.</p>
+
+<h2>۲۳.۲ انیمیشن‌های مجاز و الگوی پیاده‌سازی</h2>
+<ul>
+<li><b>Balance number:</b> تغییر عدد فقط پس از نتیجه موفق عملیات؛ بدون شمارش طولانی. مقدار نهایی باید فوراً از نظر semantics قابل دسترس باشد.</li>
+<li><b>Dashboard cards:</b> ورود کوتاه با stagger بسیار محدود؛ در بازگشت مکرر به صفحه، انیمیشن دوباره و بی‌دلیل اجرا نشود.</li>
+<li><b>Charts:</b> reveal یک‌باره و سبک؛ هنگام اسکرول، تغییر تم یا recomposition بی‌دلیل دوباره انیمیت نشود.</li>
+<li><b>Navigation:</b> تغییر مقصد با fade/slide کم‌دامنه؛ کل NavHost و صفحات غیرمرتبط نباید با هر state update دوباره ساخته/انیمیت شوند.</li>
+<li><b>Loading:</b> skeleton ثابت یا shimmer کم‌هزینه؛ shimmer فقط در بازه کوتاه و در صورت طولانی شدن بارگذاری، با قابلیت خاموش‌سازی.</li>
+<li><b>Glass effects:</b> blur فقط در صورت پشتیبانی سخت‌افزاری و API مناسب؛ در دستگاه ضعیف blur به tint + border ثابت تبدیل شود.</li>
+</ul>
+
+<h2>۲۳.۳ سیاست عملکرد دستگاه‌های ضعیف</h2>
+<table>
+<tr><th>پروفایل</th><th>سیاست رندر</th><th>رفتار بصری</th></tr>
+<tr><td>High</td><td>استفاده محدود از blur پشتیبانی‌شده، shadow نرم و transition کامل</td><td>تمام جزئیات طراحی، بدون افکت دائمی</td></tr>
+<tr><td>Balanced (پیش‌فرض)</td><td>blur محدود یا حذف‌شده در لیست‌ها، shadow ساده، انیمیشن کوتاه</td><td>ظاهر ممتاز با هزینه پایین</td></tr>
+<tr><td>Low-end</td><td>حذف blur واقعی، حذف shimmer و افکت‌های چندلایه، کاهش هم‌زمانی انیمیشن‌ها</td><td>glass با رنگ نیمه‌شفاف، border و گرادیان ثابت حفظ شود</td></tr>
+<tr><td>Reduced Motion</td><td>حرکت‌های غیرضروری حذف یا به fade کوتاه تبدیل شوند</td><td>تمام اطلاعات و بازخوردها بدون انیمیشن قابل فهم بمانند</td></tr>
+</table>
+<p>تشخیص توان دستگاه باید محافظه‌کارانه و مبتنی بر capability/اندازه‌گیری واقعی باشد؛ از مدل دستگاه یا RAM به‌تنهایی برای تصمیم قطعی استفاده نشود. تنظیم دستی «حرکت کمتر / کیفیت بصری» نیز در Settings ارائه شود.</p>
+
+<h2>۲۳.۴ Performance Budget و معیارهای اندازه‌گیری</h2>
+<table>
+<tr><th>شاخص</th><th>هدف پذیرش</th><th>روش بررسی</th></tr>
+<tr><td>Frame time</td><td>هدف 60fps؛ p95 نزدیک/کمتر از 16.7ms در مسیرهای اصلی؛ افت‌های طولانی قابل قبول نیست</td><td>Macrobenchmark، FrameTimeline/JankStats و Perfetto</td></tr>
+<tr><td>Low-end usability</td><td>اسکرول، تایپ مبلغ و ناوبری بدون لگ آزاردهنده؛ حالت Balanced/Low-end</td><td>تست دستگاه واقعی پایین‌رده و پروفایل GPU/CPU</td></tr>
+<tr><td>Cold start</td><td>حفظ هدف §۱۲.۱؛ اولین محتوای معنادار حداکثر ۲ ثانیه در دستگاه میان‌رده مرجع</td><td>Macrobenchmark Startup</td></tr>
+<tr><td>Compose recomposition</td><td>recomposition غیرضروری در لیست‌های بزرگ و کل NavHost وجود نداشته باشد</td><td>Layout Inspector، tracing و Compose compiler metrics</td></tr>
+<tr><td>Memory</td><td>رشد حافظه در پیمایش طولانی یا رفت‌وبرگشت صفحات رخ ندهد</td><td>Android Studio Profiler، heap dump و stress run</td></tr>
+<tr><td>Battery</td><td>هیچ animation loop یا worker پرتکرار بدون ضرورت وجود نداشته باشد</td><td>Battery Historian/Profiler و تست idle</td></tr>
+<tr><td>Input latency</td><td>تایپ مبلغ و لمس CTA بدون تأخیر محسوس</td><td>Macrobenchmark و تست دستی</td></tr>
+</table>
+<p>اعداد فوق معیار هدف و Gate پروژه‌اند، نه ادعای عملکرد از پیش اثبات‌شده. اگر دستگاه مرجع یا ابزار اندازه‌گیری در دسترس نبود، محدودیت باید در گزارش نوشته شود و ایجنت نباید نتیجه را PASS اعلام کند.</p>
+
+<h2>۲۳.۵ قواعد فنی Compose برای جلوگیری از jank</h2>
+<ul>
+<li>State را تا حد ممکن به نزدیک‌ترین Composable مصرف‌کننده محدود کن؛ تغییر یک عدد نباید کل صفحه یا NavHost را invalidate کند.</li>
+<li>از stable immutable UI models، key پایدار در LazyColumn، و contentType برای آیتم‌های تکراری استفاده کن.</li>
+<li>محاسبات سنگین، تبدیل تاریخ، aggregation نمودار و formatting بزرگ در مسیر composition انجام نشود؛ از ViewModel/use-case و dispatcher مناسب استفاده شود.</li>
+<li>از derivedStateOf، remember و rememberSaveable فقط در موارد درست استفاده کن؛ cache اشتباه یا state تکراری ایجاد نکن.</li>
+<li>از infiniteTransition فقط برای indicator ضروری و قابل توقف استفاده کن؛ انیمیشن دائمی decorative ممنوع.</li>
+<li>از graphicsLayer، clipping، blur و shadow پرهزینه در تعداد زیاد آیتم‌های LazyColumn اجتناب شود.</li>
+<li>هیچ انیمیشن یا محاسبه بصری نباید روی main thread عملیات IO/DB/CPU سنگین اجرا کند.</li>
+<li>تصاویر و آیکن‌ها به اندازه موردنیاز decode شوند؛ assetهای بزرگ برای آیکن کوچک استفاده نشوند.</li>
+<li>در هر تغییر تم، انیمیشن و transition باید از recompose storm جلوگیری کند.</li>
+</ul>
+
+<h2>۲۳.۶ تست عملکرد اجباری</h2>
+<ol>
+<li>پیمایش حداقل ۱۰٬۰۰۰ تراکنش با Paging 3 و اندازه‌گیری jank.</li>
+<li>ثبت متوالی ۱۰۰ تراکنش در محیط تست؛ کنترل تأخیر ورودی، commit و به‌روزرسانی داشبورد.</li>
+<li>باز و بسته کردن مکرر صفحات، BottomSheetها و تغییر Light/Dark برای شناسایی leak و recomposition غیرعادی.</li>
+<li>اجرای تست با fontScale بزرگ، TalkBack و Reduce Motion.</li>
+<li>تست روی حداقل یک دستگاه پایین‌رده واقعی یا emulator با محدودیت منابع مستند؛ emulator به‌تنهایی جایگزین تست واقعی نیست.</li>
+<li>ثبت baselineهای Macrobenchmark و مقایسه پس از تغییرات عمده UI.</li>
+</ol>
+</div>
+
+<!-- ================= 24 AUTONOMOUS EXECUTION ================= -->
+<div class="page">
+<h1 class="sec">۲۴. پروتکل اجرای خودمختار و پیوسته ایجنت</h1>
+<div class="note blue"><b>دستور اصلی:</b> ایجنت باید کل برنامه اجرایی را از شروع تا تحویل نهایی به ترتیب انجام دهد. برای تصمیم‌های فنی معمول، جزئی، برگشت‌پذیر و کم‌ریسک منتظر پاسخ کاربر نماند. سؤال‌پرسیدن، تأیید گرفتن و توقف بین فازها رفتار پیش‌فرض نیست.</div>
+
+<h2>۲۴.۱ سطح اختیار ایجنت</h2>
+<table>
+<tr><th>نوع تصمیم</th><th>اختیار</th><th>رفتار الزامی</th></tr>
+<tr><td>جزئیات UI، spacing، animation، نام‌گذاری داخلی</td><td>خودمختار</td><td>بهترین گزینه سازگار با Design System را انتخاب و ثبت کند</td></tr>
+<tr><td>انتخاب کتابخانه/الگوی فنی کم‌ریسک</td><td>خودمختار مشروط</td><td>سازگاری، نگهداری، مجوز و اندازه را بررسی؛ ADR کوتاه ثبت کند</td></tr>
+<tr><td>رفع bug، refactor محدود، بهینه‌سازی</td><td>خودمختار</td><td>تست قبل/بعد و regression اجرا کند</td></tr>
+<tr><td>تغییر schema و migration</td><td>خودمختار با کنترل</td><td>migration برگشت‌پذیر/ایمن، backup strategy و migration test اجباری</td></tr>
+<tr><td>تغییر قواعد مالی یا معنای تراکنش</td><td>محدود</td><td>قاعده محافظه‌کارانه موجود را حفظ کند؛ اختلاف را مستند کند؛ posting مبهم ممنوع</td></tr>
+<tr><td>مجوزهای حساس، ارسال داده، انتشار، خرید واقعی یا اقدام بیرونی</td><td>نیازمند مجوز/رضایت معتبر</td><td>هرگز برای عبور از مانع، policy یا رضایت را دور نزند؛ مسیر جایگزین مجاز را پیاده کند</td></tr>
+<tr><td>حذف دائمی داده واقعی یا عملیات غیرقابل‌بازگشت</td><td>محدود</td><td>از اجرای destructive روی داده واقعی خودداری؛ dry-run/backup و مسیر امن</td></tr>
+</table>
+
+<h2>۲۴.۲ سیاست عدم توقف</h2>
+<ul>
+<li>اگر سند درباره جزئیات فنی سکوت دارد، ایجنت ساده‌ترین گزینه پایدار، امن، قابل تست و سازگار با معماری را انتخاب کند.</li>
+<li>اگر دو گزینه قابل قبول‌اند، گزینه کم‌ریسک‌تر و کم‌هزینه‌تر را انتخاب کند؛ دلیل در ADR ثبت شود.</li>
+<li>اگر یک API، ابزار یا کتابخانه در دسترس نیست، جایگزین موجود را بررسی و ادامه دهد؛ پروژه به خاطر یک ابزار اختیاری متوقف نشود.</li>
+<li>اگر یک قابلیت به مجوز یا سیاست انتشار وابسته است، آن قابلیت را پشت Feature Flag قرار دهد و مسیر دستی/آفلاین مجاز را کامل کند؛ بقیه محصول ادامه یابد.</li>
+<li>اگر تستی شکست خورد، ابتدا root cause را بررسی کند، اصلاح کند و تست را دوباره اجرا کند؛ تست را حذف، skip یا ضعیف نکند.</li>
+<li>اگر داده مرجع متناقض است، داده خام حفظ و وضعیت ambiguous ایجاد شود؛ حدس قطعی ممنوع، اما توسعه بخش‌های مستقل ادامه پیدا کند.</li>
+<li>اگر محدودیت محیط مانع تست واقعی شد، تست قابل انجام را اجرا و مورد غیرقابل‌اجرا را دقیقاً به‌عنوان NOT RUN گزارش کند؛ PASS جعلی ممنوع.</li>
+<li>گزارش مرحله‌ای ثبت شود، اما ایجنت نباید بعد از هر گزارش منتظر پاسخ کاربر بماند.</li>
+</ul>
+
+<h2>۲۴.۳ ترتیب فازهای اجرایی</h2>
+<table>
+<tr><th>فاز</th><th>کار اصلی</th><th>Gate خودکار برای ورود به بعدی</th></tr>
+<tr><td>0 — Audit & Plan</td><td>بررسی مخزن/محیط، استخراج ریسک، تصمیم‌های معماری، برنامه و baseline</td><td>ساختار، scope، dependency و ریسک‌های بحرانی مستند باشند</td></tr>
+<tr><td>1 — Design Foundation</td><td>Design Tokens، Theme Light/Dark، Typography، Glass primitives، Motion tokens، Preview</td><td>کامپوننت‌های پایه و screenshotها در هر دو تم؛ RTL و contrast بررسی شده</td></tr>
+<tr><td>2 — UX Prototype</td><td>Dashboard، Transactions، Add Transaction، Accounts، Reports و stateهای آن‌ها</td><td>جریان‌های اصلی قابل اجرا و با Design System سازگار باشند</td></tr>
+<tr><td>3 — Financial Core</td><td>Money، Date، DB، LedgerEngine، repositories، audit و migration</td><td>invariantها، migration و تست‌های مالی سبز باشند</td></tr>
+<tr><td>4 — Core Features</td><td>حساب، تراکنش، دسته، اشخاص، بدهی/طلب، داشبورد و گزارش پایه</td><td>ACهای MVP و UI tests اصلی سبز باشند</td></tr>
+<tr><td>5 — SMS Intelligence</td><td>directory، resolver، classifier، parser، fixtures، review queue و import دستی</td><td>L/S tests، idempotency و privacy checks سبز باشند</td></tr>
+<tr><td>6 — Android Integration</td><td>WorkManager، notifications، SAF، security، permission flow و source adapters مجاز</td><td>مسیرهای مجاز تست شوند؛ قابلیت‌های محدودشده fallback داشته باشند</td></tr>
+<tr><td>7 — Hardening</td><td>Performance، accessibility، security، backup/restore، regression، UI polish</td><td>هیچ P0/P1 باز؛ performance و crash gate قابل اثبات باشند</td></tr>
+<tr><td>8 — Release Candidate</td><td>Build، signing configuration، release notes، docs، test matrix و checklist</td><td>تمام معیارهای انتشار پاس یا موارد محیطی NOT RUN شفاف باشند</td></tr>
+</table>
+
+<h2>۲۴.۴ مدیریت Sub-Agentها</h2>
+<ul>
+<li>Lead/Architect مالک ترتیب اجرا، قراردادهای بین ماژول‌ها، حل تعارض و ادغام نهایی است.</li>
+<li>UI/UX Agent مسئول بخش‌های ۱۸ و ۲۲ و Motion Agent/Performance Agent مسئول بخش ۲۳ هستند؛ در صورت محدودیت تعداد subagent، این نقش‌ها می‌توانند ادغام شوند.</li>
+<li>Accounting Agent مستقل از UI، قواعد double-entry و invariants را بازبینی کند.</li>
+<li>SMS Agent مستقل از Android، parser و fixtures را توسعه دهد؛ Android Agent فقط adapter و lifecycle را متصل کند.</li>
+<li>QA Agent باید از تیم پیاده‌سازی مستقل بماند و تست‌ها را اجرا و گزارش کند.</li>
+<li>هر subagent باید محدوده فایل‌های مالکیت‌دار داشته باشد؛ تغییر هم‌زمان یک فایل مشترک بدون هماهنگی ممنوع.</li>
+<li>Lead باید خروجی subagent را بازبینی کند؛ ادعای «تمام شد» بدون diff و تست پذیرفته نیست.</li>
+</ul>
+
+<h2>۲۴.۵ چرخه خودکار اصلاح</h2>
+<pre>PLAN
+  -> IMPLEMENT
+  -> BUILD
+  -> UNIT / INTEGRATION TEST
+  -> UI / ACCESSIBILITY TEST
+  -> PERFORMANCE / SECURITY CHECK
+  -> REVIEW DIFF
+  -> FIX FAILURES
+  -> RE-RUN FAILED + REGRESSION TESTS
+  -> PASS GATE
+  -> NEXT PHASE</pre>
+<p>چرخه باید تا عبور از Gate ادامه یابد. سقف تلاش نباید باعث اعلام موفقیت جعلی شود؛ اگر مانع واقعاً خارجی/غیرقابل‌حل است، آن را BLOCKED با شواهد ثبت کند، مسیرهای مستقل را ادامه دهد و در انتها گزارش دهد.</p>
+
+<h2>۲۴.۶ مدیریت تصمیم و ردیابی</h2>
+<ul>
+<li>تمام تصمیم‌های غیرپیش‌پاافتاده در <code>docs/decisions/ADR-XXXX.md</code> ثبت شوند.</li>
+<li>هر Feature یک شناسه، شرح، AC، تست و وضعیت داشته باشد.</li>
+<li>هر ادعای تکمیل به commit/diff، تست و screenshot یا artefact قابل مشاهده ارجاع دهد.</li>
+<li>هیچ TODO، placeholder، mock implementation یا fake data به‌عنوان قابلیت تکمیل‌شده گزارش نشود.</li>
+<li>داده نمونه فقط در debug/test build مجاز است؛ در release نباید با داده واقعی اشتباه شود.</li>
+</ul>
+</div>
+
+<!-- ================= 25 FINAL ACCEPTANCE ================= -->
+<div class="page">
+<h1 class="sec">۲۵. معیار تحویل نهایی و Definition of Done جامع</h1>
+<h2>۲۵.۱ محصول و تجربه کاربری</h2>
+<ul>
+<li>تمام جریان‌های MVP از onboarding تا ساخت حساب، ثبت درآمد/هزینه/انتقال، مرور تراکنش، گزارش و backup قابل استفاده باشند.</li>
+<li>تمام صفحه‌ها در Light/Dark، RTL، fontScale بزرگ، loading/empty/error و اندازه‌های مرجع تست شده باشند.</li>
+<li>Glassmorphism مطابق اصول لایه‌بندی و fallback پیاده‌سازی شده باشد؛ blur دائمی/تو در تو یا متن کم‌کنتراست وجود نداشته باشد.</li>
+<li>انیمیشن‌ها از MotionTokens استفاده کنند و Reduce Motion/Low-end mode کار کند.</li>
+<li>هیچ placeholder یا صفحه نمایشی بدون اتصال به state واقعی به‌عنوان feature تحویل نشود.</li>
+</ul>
+
+<h2>۲۵.۲ صحت مالی و داده</h2>
+<ul>
+<li>Σ Debit = Σ Credit برای تمام اسناد posted؛ آزمون property-based و سناریوهای مرزی سبز.</li>
+<li>موجودی حساب فقط از Ledger/منبع قطعی محاسبه شود؛ انتقال داخلی درآمد یا هزینه محسوب نشود.</li>
+<li>اصلاح سند قطعی با سند اصلاحی و audit trail انجام شود؛ حذف بی‌ردپا ممنوع.</li>
+<li>تمام write-pathها اتمیک و idempotent باشند؛ migrationها روی نسخه قبلی و داده تست واقعی‌نما بررسی شوند.</li>
+<li>بکاپ و restore به‌صورت round-trip تست شوند؛ رمزنگاری و مدیریت کلید مستند باشد.</li>
+</ul>
+
+<h2>۲۵.۳ SMS و حریم خصوصی</h2>
+<ul>
+<li>Candidate پیامکی هرگز بدون تأیید کاربر وارد Ledger نشود.</li>
+<li>تست‌های L01–L58 و S01–S18 و تست‌های ارقام/جداکننده/تکرار سبز باشند یا موارد unresolved با وضعیت روشن ثبت شوند.</li>
+<li>ابهام sender، bank و account به صف بررسی برود؛ داده خام مرجع پنهانی اصلاح نشود.</li>
+<li>OTP و پیامک‌های غیرمالی به تراکنش تبدیل نشوند؛ متن کامل و اطلاعات حساس در log/telemetry/screenshot افشا نشود.</li>
+<li>مسیرهای دستی و share/import بدون مجوز SMS قابل استفاده باشند.</li>
+</ul>
+
+<h2>۲۵.۴ کیفیت فنی و عملکرد</h2>
+<ul>
+<li>Build و تست‌های خودکار در CI سبز باشند؛ هیچ تستی برای عبور Gate حذف یا ضعیف نشده باشد.</li>
+<li>Macrobenchmark و تست پایین‌رده طبق §۲۳ اجرا و نتایج مستند باشند.</li>
+<li>Crash، ANR، memory leak، jank شدید و regressions بحرانی باقی نمانده باشند.</li>
+<li>Accessibility، TalkBack، RTL، contrast، keyboard navigation و target size بررسی شده باشند.</li>
+<li>وابستگی‌ها، مجوزها، لایسنس‌ها، privacy disclosure و release configuration مستند باشند.</li>
+</ul>
+
+<h2>۲۵.۵ ساختار مستندات و خروجی</h2>
+<pre>docs/
+  PRODUCT_SPEC.md
+  PROJECT_PLAN.md
+  TECHNICAL_ARCHITECTURE.md
+  UI_UX_DESIGN_BIBLE.md
+  DESIGN_TOKENS.md
+  MOTION_AND_PERFORMANCE.md
+  ACCOUNTING_RULES.md
+  SMS_ENGINE_SPEC.md
+  SECURITY_AND_PRIVACY.md
+  TEST_STRATEGY.md
+  QA_FINAL_REPORT.md
+  PERFORMANCE_REPORT.md
+  ACCESSIBILITY_REPORT.md
+  RELEASE_CHECKLIST.md
+  decisions/
+  agent-reports/
+  screenshots/
+</pre>
+<p>اگر ساختار repository با این چیدمان متفاوت است، معادل منطقی ایجاد شود؛ فایل‌های موجود بی‌دلیل تکثیر یا حذف نشوند.</p>
+
+<h2>۲۵.۶ قالب گزارش نهایی</h2>
+<table>
+<tr><th>بخش</th><th>محتوای اجباری</th></tr>
+<tr><td>Executive Summary</td><td>وضعیت واقعی پروژه و قابلیت‌های قابل استفاده</td></tr>
+<tr><td>Implemented</td><td>قابلیت‌های تکمیل‌شده با ارجاع به فایل/ماژول</td></tr>
+<tr><td>Tests</td><td>دستور اجرا، تعداد تست، pass/fail/skip و محیط</td></tr>
+<tr><td>UI/UX</td><td>تصاویر Light/Dark، صفحات، اندازه‌ها، RTL و accessibility</td></tr>
+<tr><td>Performance</td><td>دستگاه/پروفایل، frame/jank، startup، memory و محدودیت‌ها</td></tr>
+<tr><td>Security</td><td>مجوزها، رمزنگاری، redaction، backup/restore و ریسک‌های باز</td></tr>
+<tr><td>Known Issues</td><td>موارد باز با شدت، اثر، workaround و دلیل حل‌نشدن</td></tr>
+<tr><td>Release Readiness</td><td>PASS / CONDITIONAL PASS / BLOCKED با شواهد؛ بدون بزرگ‌نمایی</td></tr>
+</table>
+<div class="ok"><b>تعریف پایان:</b> پروژه زمانی کامل است که قابلیت‌های توافق‌شده واقعاً پیاده‌سازی، تست و مستند شده باشند؛ صرف تولید کد، mockup، build موفق یا گزارش مثبت به‌تنهایی معیار تکمیل نیست.</div>
+
+<h2>۲۵.۷ تاریخچه نسخه سند</h2>
+<table><tr><th>نسخه</th><th>تغییر</th><th>وضعیت</th></tr>
+<tr><td>v1.0</td><td>سند پایه محصول، معماری مالی، MVP و roadmap</td><td>نسخه اولیه</td></tr>
+<tr><td>v1.1</td><td>افزودن Design Bible، Glassmorphism، موتور SMS، directory و تست‌های مرجع</td><td>نسخه تکمیلی</td></tr>
+<tr><td>v2.0</td><td>توسعه عمیق UI/UX، مشخصات صفحات و کامپوننت‌ها، گلس‌مورفیسم مدرن، Motion/Performance Budget، پروفایل پایین‌رده، پروتکل خودمختار و DoD جامع</td><td>نسخه جامع اجرایی</td></tr>
+</table>
+</div>
+
+<!-- ================= 19 SMS ENGINE ================= -->
+<div class="page">
+<h1 class="sec">۱۹. موتور هوشمند دریافت و پردازش پیامک بانکی — SMS Intelligence v2.0</h1>
+<div class="note red"><b>دامنه:</b> برنامه باید بتواند پیامک‌های بانکی موجود در گوشی را برای ورود اولیه/تاریخی پردازش کند و در صورت دریافت مجوز و تأیید مسیر انتشار، پیامک‌های بانکی جدید را نیز به‌صورت رویدادمحور دریافت کند. این قابلیت یک بخش اصلی محصول است؛ اما دسترسی به SMS نباید بدون بررسی سیاست انتشار، مجوزها و رضایت روشن کاربر فعال شود.</div>
+<h2>۱۹.۱ اهداف و رفتار محصول</h2>
+<ul>
+<li>شناسایی پیامک‌های بانکی از روی فرستنده (sender ID/number) و فهرست بانک‌ها و مؤسسات.</li>
+<li>تشخیص نوع رویداد: واریز، برداشت، انتقال، پیامک خنثی/غیرمالی، OTP، قبض، وام، چک، مسدودی و تبلیغات.</li>
+<li>استخراج مبلغ تراکنش، مانده، شماره حساب/کارت در صورت وجود، بانک، زمان پیامک و جهت جریان.</li>
+<li>تطبیق حساب بانکی با حساب داخلی برنامه؛ اگر تطبیق قطعی نیست، از کاربر سؤال شود و حدس خودکار ممنوع.</li>
+<li>جلوگیری از ثبت تکراری و جلوگیری از تبدیل پیامک‌های اطلاع‌رسانی به تراکنش واقعی.</li>
+<li>نمایش صف بررسی برای موارد کم‌اطمینان، ناشناخته، دارای ابهام بانک یا تعارض داده.</li>
+</ul>
+<h2>۱۹.۲ ورودی‌ها و منابع پیامک</h2>
+<table><tr><th>منبع</th><th>شرح</th><th>رفتار</th></tr>
+<tr><td>SMS Inbox موجود</td><td>خواندن پیامک‌های قدیمی با بازه زمانی/فرستنده انتخابی، در صورت مجوز و مجاز بودن سیاستی</td><td>Import تاریخی، صفحه‌بندی و نشانگر پیشرفت</td></tr>
+<tr><td>پیامک جدید</td><td>دریافت رویداد ورودی پس از رسیدن پیامک بانکی</td><td>پردازش کوتاه و enqueue برای کار پس‌زمینه</td></tr>
+<tr><td>ورود دستی</td><td>چسباندن متن پیامک یا انتخاب متن اشتراک‌گذاری‌شده</td><td>Fallback مستقل از مجوز SMS</td></tr>
+<tr><td>ورود فایل</td><td>در نسخه‌های بعدی، فایل خروجی/بکاپ پیامک با قالب مشخص</td><td>Import قابل پیش‌نمایش</td></tr></table>
+<p><b>نکته انتشار:</b> Google Play دسترسی گروه SMS را محدود می‌کند. سیاست فعلی شامل use case «SMS-based money management» در بخش استثناهای قابل بررسی است، اما این به معنی مجوز خودکار نیست؛ باید فرم اظهار مجوز، توضیح برجسته درون برنامه، رضایت آگاهانه، Privacy Policy و تأیید Google Play بررسی شود. در صورت رد درخواست، اپ نباید مجوزهای ممنوع را در Manifest نگه دارد و باید مسیرهای دستی/فایل/اشتراک‌گذاری را ارائه کند. پیش از پیاده‌سازی Manifest نهایی، مالک محصول و مسئول انتشار باید تصمیم انتشار Play یا کانال‌های دیگر را تأیید کنند. <a href="https://support.google.com/googleplay/android-developer/answer/10208820" target="_blank">سیاست رسمی Google Play</a> و <a href="https://developer.android.com/guide/topics/permissions/default-handlers" target="_blank">راهنمای Android Default Handlers</a>.</p>
+<h2>۱۹.۳ الزامات مجوز و حریم خصوصی</h2>
+<ul>
+<li>هیچ درخواست READ_SMS/RECEIVE_SMS در اولین اجرای برنامه یا بدون توضیح زمینه‌ای نمایش داده نشود.</li>
+<li>پیش از نمایش درخواست سیستم، صفحه توضیح دهد چه داده‌ای، برای چه هدفی، در کجا پردازش می‌شود و چه چیزی ذخیره/ارسال نمی‌شود.</li>
+<li>برای انتشار Google Play، فقط مجوزهایی درخواست شوند که use case تأییدشده اجازه می‌دهد؛ اگر مسیر نیازمند Default SMS Handler باشد، باید کل الزامات آن نقش از جمله قابلیت‌های اصلی پیام‌رسانی برآورده شود. اپ نباید صرفاً برای دور زدن محدودیت، خود را پیام‌رسان پیش‌فرض معرفی کند.</li>
+<li>عدم ارسال متن کامل پیامک به سرور؛ پردازش محلی و آفلاین اصل پیش‌فرض است. در صورت فعال‌سازی همگام‌سازی، داده مالی ساختاریافته با رضایت جداگانه منتقل شود، نه کل صندوق پیامک.</li>
+<li>پیامک‌های OTP، رمز پویا، پیام‌های شخصی و غیرمالی نباید در پایگاه داده تراکنش یا لاگ ذخیره شوند.</li>
+<li>امکان توقف دریافت خودکار، حذف داده واردشده، انتخاب بازه Import و مشاهده وضعیت دسترسی در تنظیمات وجود داشته باشد.</li>
+<li>در صورت لغو مجوز یا از دست رفتن eligibility، دریافت خودکار فوراً متوقف شود؛ ورود دستی همچنان فعال بماند.</li>
+</ul>
+<h2>۱۹.۴ معماری پردازش پیشنهادی</h2>
+<pre>SMS Source Adapter
+  ├── InboxImportSource (historical, permission-gated)
+  ├── IncomingSmsReceiver (new messages, policy/permission-gated)
+  └── ManualTextSource (always available)
+          ↓
+SmsEnvelope (sender, body, receivedAt, source, sourceMessageId)
+          ↓
+NormalizationPipeline
+          ↓
+SenderResolver → BankDirectory (exact match after clean)
+          ↓
+SemanticClassifier (lexicon + neutralizers + false-positive guards)
+          ↓
+Amount/Balance/Account Extractors
+          ↓
+ConfidenceEvaluator + DuplicateDetector
+          ↓
+SmsProcessingResult
+  ├── Ignored / False Positive
+  ├── NeedsReview (review queue)
+  └── CandidateTransaction
+          ↓ user confirmation or configured high-confidence policy
+Financial Posting UseCase → LedgerEngine (atomic, balanced journal)</pre>
+<p>لایه‌های Android: BroadcastReceiver فقط envelope را اعتبارسنجی و کار را enqueue کند؛ پردازش سنگین در WorkManager انجام شود. هیچ عملیات دیتابیس طولانی، OCR یا parsing حجیم داخل onReceive اجرا نشود. در Import تاریخی از ContentResolver/Telephony Provider فقط پس از مجوز معتبر و با paging استفاده شود. طراحی باید با محدودیت‌های نسخه‌های Android و محدودیت‌های OEM تست شود.</p>
+<h2>۱۹.۵ نرمال‌سازی متن — مشخصات مرجع v2.0</h2>
+<table><tr><th>قاعده</th><th>رفتار الزامی</th></tr>
+<tr><td>نسخه</td><td>2.0؛ منبع مرجع: tperacc 6.6.6 / libapp.so (blutter) + ارتقاءهای مستند</td></tr>
+<tr><td>charMap</td><td>ي ← ی، ك ← ک، ٬ ← ,</td></tr>
+<tr><td>digitMap</td><td>اعداد فارسی ۰–۹ و عربی ٠–٩ به 0–9 تبدیل شوند.</td></tr>
+<tr><td>stripChars</td><td>کاراکترهای '، "، `، %، ; و \ حذف شوند.</td></tr>
+<tr><td>preserve</td><td>فاصله، newline، CR، :، ,، ، و . حفظ شوند.</td></tr>
+<tr><td>ترتیب</td><td>Normalization باید پیش از تشخیص فرستنده/معنا/عدد اجرا شود؛ متن خام فقط در صورت نیاز و با حفاظت داده نگه داشته شود.</td></tr></table>
+<h2>۱۹.۶ شناسایی فرستنده و بانک</h2>
+<ul>
+<li>پاک‌سازی شماره فرستنده: حذف +98، حذف + و حذف صفر ابتدایی طبق ترتیب دقیق؛ برای Sender ID متنی، نرمال‌سازی حروف و فاصله انجام شود.</li>
+<li>تطبیق پس از clean با <code>banksmsno.number</code> دقیق (exact) و case-insensitive؛ تطبیق fuzzy ممنوع.</li>
+<li>فهرست بانک‌ها از سرور قابل به‌روزرسانی طراحی شود، اما آخرین snapshot معتبر به‌صورت محلی cache شود تا Offline-first حفظ شود.</li>
+<li>هر فرستنده‌ای که به بیش از یک بانک نگاشت شود باید ambiguous علامت بخورد؛ کاربر در صورت لزوم بانک/حساب را انتخاب کند.</li>
+<li>فهرست senderها و بانک‌ها در §۱۹.۱۲ به‌صورت seed/reference قرار دارد. نام و لوگو از directory قابل تغییر باشد؛ شناسه بانک پایدار بماند.</li>
+</ul>
+<h2>۱۹.۷ طبقه‌بندی معنایی</h2>
+<table><tr><th>دسته</th><th>نمونه کلیدواژه‌ها</th><th>وزن</th></tr>
+<tr><td>Income</td><td>واریز(۳)، واریز به(۴)، واریز به حساب(۵)، نشست(۳)، سود(۲)، واریز سود(۴)، پایا(۱)، variz(۳)، بازگشت(۲)، پرداخت گروهی(۳)، انتقال(۲)، به:(۲)</td><td>بالاترین وزن/نشانگر برنده</td></tr>
+<tr><td>Expense</td><td>برداشت(۳)، برداشت از(۴)، برداشت از حساب(۵)، پرید(۳)، bardasht(۳)، انتقال از(۴)، انتقال محلی(۳)، کارمزد(۳)، قبض(۲)، چک(۲)، خرید(۲)، خرید اینترنتی(۴)، پایانه فروش(۳)، بن کارت(۳)، پرداخت(۲)، پایا(۱)، از(۱)</td><td>در تساوی، Expense</td></tr>
+<tr><td>Neutralizers</td><td>«غیرقابل برداشت» و «قابل برداشت» توکن «برداشت» را خنثی می‌کنند.</td><td>پیش از امتیازدهی اعمال شود</td></tr></table>
+<ul>
+<li><b>strongestWins=true:</b> عبارت/نشانگر با وزن بالاتر برنده است؛ تشخیص substring باید با مرزبندی مناسب و ترتیب عبارت‌های طولانی‌تر انجام شود.</li>
+<li><b>tieBreak=expense:</b> در امتیاز برابر، خروجی Expense است؛ این فقط قاعده طبقه‌بندی است و به معنی ثبت خودکار نیست.</li>
+<li>عبارت‌های چندکلمه‌ای باید پیش از توکن‌های کوتاه‌تر ارزیابی شوند تا «واریز به حساب» با «واریز» دوبار شمرده نشود؛ نحوه جمع وزن‌ها در تست مرجع تثبیت شود.</li>
+</ul>
+<h2>۱۹.۸ فیلتر مثبت کاذب و Guardها</h2>
+<p>وجود هرکدام از عبارت‌های زیر باید پیامک را از مسیر تراکنش واریز/برداشت خارج کند یا به route مخصوص خود بفرستد:</p>
+<table><tr><th>عبارت / الگو</th><th>دسته / رفتار</th></tr>
+<tr><td>واریز قسط، مانده تسهیلات، اقساط، بدهی، سررسید، موعد</td><td>loan</td></tr>
+<tr><td>رمز پویا، رمز تراکنش، شناسه تایید، code</td><td>otp</td></tr>
+<tr><td>صورتحساب</td><td>statement</td></tr>
+<tr><td>طرح حساب پشتوانه، اعتبار تراکنش، بسته پیامکی، تغییر تعرفه</td><td>marketing</td></tr>
+<tr><td>برگشت چک، موکول شد</td><td>cheque</td></tr>
+<tr><td>انسداد و regex «(ایجاد|رفع)\s*مسدودی</td><td>block_notice</td></tr>
+<tr><td>شماره پذیرنده</td><td>receipt</td></tr>
+<tr><td>دوره آبونمان</td><td>bill</td></tr>
+<tr><td>با موفقیت فعال گردید</td><td>activation</td></tr>
+<tr><td>برداشت می گردد، برداشت می‌گردد، برداشت خواهد شد</td><td>future؛ تراکنش آینده نیست</td></tr>
+<tr><td>لغو و به حساب دیجیتال، برداشت وجه مستقیم</td><td>other</td></tr>
+<tr><td>بلیت</td><td>other</td></tr></table>
+<p>Guardهای مستقل: symbolicAmount = 999999999999؛ bills keywords شامل قبض/پرداخت قبض/رسید پرداخت با mode=receipt_only؛ loan keywords شامل تسهیلات/وام/اقساط/سررسید/بازپرداخت؛ charity شامل نیکوکاری/فرزند معنوی/حمایت. Guardها باید پیش از ساخت CandidateTransaction اجرا شوند.</p>
+<h2>۱۹.۹ استخراج عدد، ارز، مانده و حساب</h2>
+<ul>
+<li>الگوهای عددی مرجع: <code>(?&lt;!\d)(?&lt;!\d\.)\d{1,3}(\.\d{3})+(?!\d)(?!\.\d)</code> برای dotGrouped و <code>\d[\d,]*</code> برای grouped.</li>
+<li>حداقل مبلغ <code>minAmount=1000</code>؛ حداکثر معقول <code>maxSane=1000000000000</code>. واحدهای شناخته‌شده: ریال، تومان، تومن، rial، toman.</li>
+<li>مبالغ و مانده باید به مقدار عدد صحیح canonical تبدیل شوند؛ تبدیل ریال/تومان فقط با تشخیص واحد صریح یا تنظیم تأییدشده بانک انجام شود. هیچ تبدیل ضمنی و حدسی ممنوع.</li>
+<li>در قرارداد مرجع، مبلغ زیر ۱۰۰۰ ریال یا پیامک فاقد مانده، نتیجه خطای تعریف‌شده دارد. این قاعده باید دقیقاً در تست‌های مرجع پیاده شود.</li>
+<li>مبلغ نمادین 999999999999 در پیام مسدودی/رفع مسدودی، تراکنش واقعی نیست.</li>
+<li>Account indicators: برداشت از؛ از؛ حساب؛ به؛ واریز به؛ برداشت؛ واریز؛ برداشت از حساب؛ واریز به حساب؛ شماره حساب؛ سپرده؛ hesab؛ بن کارت؛ واریز سود به؛ واریز سود؛ به حساب؛ از حساب.</li>
+<li>maxDigits=26؛ maskChars شامل *، •، x، X و نیم‌فاصله. matchStrategy به ترتیب exact، suffix، indicators، balance. شماره حساب کامل، ماسک‌شده و شماره کارت نباید با هم اشتباه شوند.</li>
+<li>Confidence: high وقتی margin حداقل 2 و مانده موجود باشد؛ medium وقتی margin حداقل 1 و مانده موجود باشد؛ در غیر این صورت low و انتقال به صف بررسی. حتی high نیز تا زمان تأیید کاربر/سیاست کاربری به ثبت قطعی منجر نمی‌شود.</li>
+</ul>
+<h2>۱۹.۱۰ تشخیص تکراری و مدیریت خطا</h2>
+<ul>
+<li>کلید idempotency باید بر پایه منبع پیامک، شناسه پیام سیستم در صورت وجود، sender نرمال‌شده، timestamp و hash محتوای canonical ساخته شود؛ صرف مبلغ+تاریخ کافی نیست.</li>
+<li>Unique constraint در DB برای جلوگیری از پردازش همزمان تکراری؛ retry نباید یک تراکنش دوم بسازد.</li>
+<li>تمام error codes زیر باید در دامنه مدل به enum پایدار map شوند و UI ترجمه فارسی داشته باشد؛ متن پیامک خام هرگز در Crash log ثبت نشود.</li>
+</ul>
+<table><tr><th>Error code</th><th>متن/معنا</th></tr>
+<tr><td>unknown_sender</td><td>شماره تعریف نشده است.</td></tr><tr><td>ignored_bank</td><td>نوع بانک جزء بانک‌های حذف شده است.</td></tr><tr><td>duplicate</td><td>این ردیف پیشتر پردازش شده است.</td></tr><tr><td>ignored_sms</td><td>این پیامک پیشتر حذف شده است.</td></tr><tr><td>no_direction</td><td>متن پیامک حاوی هیچکدام از نشانگرهای واریز یا برداشت نیست.</td></tr><tr><td>false_positive</td><td>متن پیامک حاوی عبارت غیرتراکنشی شناسایی‌شده است.</td></tr><tr><td>block_notice</td><td>پیامک مسدودی یا رفع مسدودی حساب است و تراکنش نیست.</td></tr><tr><td>small_amount</td><td>از پیامک‌های حاوی مانده یا مبلغ زیر ۱۰۰۰ ریال پشتیبانی نمی‌شود.</td></tr><tr><td>no_balance</td><td>بعد از مبلغ تراکنش مبلغ موجودی یا مانده درج نشده است.</td></tr><tr><td>balance_missing</td><td>مانده حساب پیدا نشد.</td></tr><tr><td>account_not_found</td><td>حساب متناظر با شماره حساب یافت نشد.</td></tr><tr><td>insane_amount</td><td>مبلغ یا مانده بیش از حد معقول است.</td></tr><tr><td>separator_missing</td><td>جداکننده اعداد در متن پیامک یافت نشد.</td></tr></table>
+<h2>۱۹.۱۱ تجربه کاربری مدیریت پیامک‌ها</h2>
+<ul>
+<li>صفحه «پیامک‌های بانکی» شامل وضعیت دسترسی، آخرین همگام‌سازی، تعداد پردازش‌شده، نیازمند بررسی، نادیده‌گرفته‌شده و خطاها باشد.</li>
+<li>کاربر بتواند بانک‌ها/فرستنده‌ها را فعال یا غیرفعال کند، حساب مقصد را تعیین کند، Import تاریخی را با بازه زمانی آغاز کند و آن را متوقف کند.</li>
+<li>صف بررسی هر پیامک را با بانک تشخیص‌داده‌شده، مبلغ، جهت، مانده، حساب احتمالی، زمان، confidence و دلیل ابهام نشان دهد. متن کامل پیامک به‌صورت پیش‌فرض مخفی باشد و با اقدام صریح کاربر نمایش داده شود.</li>
+<li>اکشن‌ها: تأیید و ثبت، ویرایش جزئیات، اتصال به حساب دیگر، نادیده‌گرفتن، علامت‌گذاری به‌عنوان الگوی ناشناخته و گزارش خطا.</li>
+<li>پس از تأیید، تراکنش با reference به SmsImportRecord ایجاد شود؛ ثبت مالی از مسیر واحد LedgerEngine انجام شود.</li>
+</ul>
+</div>
+
+<!-- ================= 19.12 BANK DIRECTORY ================= -->
+<div class="page">
+<h1 class="sec">۱۹.۱۲ فهرست مرجع بانک‌ها و فرستنده‌ها (Seed v2.0)</h1>
+<p>شناسه‌ها و نام‌های زیر مطابق داده مرجع ارسالی کاربرند. فرستنده‌ها باید با تطبیق دقیق بررسی شوند. نام‌های مشابه/شماره‌های مشترک نباید با fuzzy matching حل شوند. این جدول seed اولیه است و باید قابلیت به‌روزرسانی کنترل‌شده داشته باشد.</p>
+<table><tr><th>ID</th><th>نام</th><th>Sender aliases (همه مقادیر مرجع)</th></tr>
+<tr><td>—</td><td>نقدی</td><td>بدون فرستنده</td></tr>
+<tr><td>1</td><td>بانک آینده</td><td>20004001؛ 20004002؛ AyandehBank؛ Ayandeh Bank</td></tr>
+<tr><td>2</td><td>بانک اقتصاد نوین</td><td>200050؛ 500015؛ ENBank؛ EN Bank؛ 200051؛ 90004800</td></tr>
+<tr><td>3</td><td>بانک انصار</td><td>200036</td></tr>
+<tr><td>4</td><td>بانک ایران زمین</td><td>300069000؛ 500045؛ IZBANK؛ IZ BANK؛ 30006905</td></tr>
+<tr><td>5</td><td>بانک تجارت</td><td>200070؛ 100080؛ 50001080؛ TejaratBank؛ Tejarat Bank؛ 5000973189؛ 500012253</td></tr>
+<tr><td>6</td><td>بانک توسعه تعاون</td><td>20006438؛ 5000157؛ TTBANK</td></tr>
+<tr><td>7</td><td>بانک توسعه صادرات</td><td>200048؛ 700730</td></tr>
+<tr><td>8</td><td>بانک حکمت ایرانیان</td><td>30008955</td></tr>
+<tr><td>9</td><td>بانک خاورمیانه</td><td>20004860؛ 20004861؛ KH M BANK</td></tr>
+<tr><td>10</td><td>بانک دی</td><td>20004002؛ 200043؛ 30002726؛ 2000766؛ Day Bank</td></tr>
+<tr><td>11</td><td>بانک رفاه</td><td>300066؛ Refah Bank؛ RefahBank</td></tr>
+<tr><td>12</td><td>بانک سامان</td><td>20000؛ Saman Bank؛ 9999920000؛ SamanBank؛ 9999984080؛ 2000084080</td></tr>
+<tr><td>13</td><td>بانک سرمایه</td><td>300058؛ 7007058</td></tr>
+<tr><td>14</td><td>بانک سپه</td><td>200015؛ 6715000015؛ 6715000؛ SEPAH BANK؛ SEPAHBANK</td></tr>
+<tr><td>15</td><td>بانک سینا</td><td>300028؛ 500048؛ Sina Bank؛ SinaBank؛ 500019</td></tr>
+<tr><td>16</td><td>بانک شهر</td><td>200035؛ Bank Shahr</td></tr>
+<tr><td>17</td><td>بانک صادرات</td><td>200040؛ 200060؛ 20004008؛ 700719؛ BankSaderat؛ 30009419؛ Bank Saderat</td></tr>
+<tr><td>18</td><td>بانک قرض‌الحسنه رسالت</td><td>20004747؛ 500014747؛ 50004747؛ ResalatBank؛ 50001474701؛ Resalat Bank؛ 2000474701</td></tr>
+<tr><td>19</td><td>بانک قوامین</td><td>1000222؛ 20000222</td></tr>
+<tr><td>20</td><td>بانک مسکن</td><td>10002503؛ 500094؛ 50004920؛ Bank Maskan؛ BankMaskan</td></tr>
+<tr><td>21</td><td>بانک ملت</td><td>20003304؛ 30007505؛ 30007501؛ 200033؛ Bank Mellat؛ BankMellat؛ 15560001</td></tr>
+<tr><td>22</td><td>بانک ملی</td><td>20004000؛ 200044؛ 700717؛ 30009417؛ Bank Melli؛ BankMelli؛ 3000941001</td></tr>
+<tr><td>23</td><td>بانک مهر اقتصاد</td><td>200089؛ 1000089؛ MEHREQTESAD؛ MEHR EQTESAD</td></tr>
+<tr><td>24</td><td>بانک مهر ایران</td><td>30008528؛ 10008528؛ 3000852803؛ 3000852800؛ B.QMEHRIRAN</td></tr>
+<tr><td>25</td><td>بانک پارسیان</td><td>300054؛ 200082؛ 500024؛ PARSIANBANK؛ PARSIAN BANK؛ 99902318</td></tr>
+<tr><td>26</td><td>بانک پاسارگاد</td><td>1000900؛ 30009000؛ 20009000؛ B.Pasargad؛ 500019000؛ 50009000</td></tr>
+<tr><td>27</td><td>بانک کارآفرین</td><td>30004321؛ 200004321؛ 1000004؛ B.Karafarin</td></tr>
+<tr><td>28</td><td>بانک کشاورزی</td><td>300081301؛ 5000181301؛ KESHAVARZI</td></tr>
+<tr><td>29</td><td>بانک گردشگری</td><td>2000300؛ TourismBank</td></tr>
+<tr><td>30</td><td>بلوبانک</td><td>9999987641؛ 300087641؛ 90000258</td></tr>
+<tr><td>31</td><td>تجارت الکترونیک پارسیان</td><td>50002318</td></tr>
+<tr><td>32</td><td>صندوق کارآفرینی امید</td><td>10006858؛ 20006858</td></tr>
+<tr><td>33</td><td>مؤسسه آرمان</td><td>30008514</td></tr>
+<tr><td>34</td><td>مؤسسه اعتباری توسعه</td><td>30005816؛ 300058</td></tr>
+<tr><td>35</td><td>مؤسسه افضل توس</td><td>30008878</td></tr>
+<tr><td>36</td><td>مؤسسه ثامن</td><td>20006901</td></tr>
+<tr><td>37</td><td>مؤسسه عسکریه</td><td>200074374</td></tr>
+<tr><td>38</td><td>مؤسسه میزان</td><td>3000700500</td></tr>
+<tr><td>39</td><td>مؤسسه کوثر</td><td>50002477</td></tr>
+<tr><td>40</td><td>پست بانک</td><td>200029؛ 100029؛ 50004940؛ 20004940؛ POSTBANK</td></tr>
+<tr><td>41</td><td>ویپاد</td><td>30009017؛ 1000214؛ 5000114</td></tr>
+<tr><td>42</td><td>مؤسسهٔ اعتباری نور</td><td>30009480</td></tr>
+<tr><td>43</td><td>بانک مرکزی</td><td>3000941004</td></tr>
+<tr><td>44</td><td>قرض‌الحسنه</td><td>بدون فرستنده</td></tr>
+<tr><td>45</td><td>بانک صنعت و معدن</td><td>100099</td></tr>
+<tr><td>46</td><td>صندوق قرض‌الحسنهٔ امداد ولایت</td><td>SQEV</td></tr>
+<tr><td>47</td><td>بانک مشترک ایران و ونزوئلا</td><td>1000018</td></tr>
+<tr><td>48</td><td>صندوق قرض‌الحسنه جام جم</td><td>5000150697</td></tr>
+<tr><td>49</td><td>کارت اتکا</td><td>100072419؛ 100061915</td></tr>
+<tr><td>50</td><td>مؤسسهٔ اعتباری ملل</td><td>200022222</td></tr>
+<tr><td>51</td><td>صندوق قرض‌الحسنهٔ جاویدان</td><td>30008410</td></tr>
+<tr><td>52</td><td>صندوق حامی مفید</td><td>MofidCard</td></tr>
+<tr><td>53</td><td>دیجی‌کارت</td><td>50003004602</td></tr>
+<tr><td>54</td><td>صندوق قرض‌الحسنهٔ مس</td><td>30004948222355</td></tr>
+<tr><td>55</td><td>اعتبار بلوبانک</td><td>اعتبار بلوبانک</td></tr>
+<tr><td>56</td><td>میلی کارت</td><td>Milli</td></tr>
+<tr><td>57</td><td>صندوق هدیه فارابی</td><td>صندوق هدیه فارابی</td></tr>
+<tr><td>58</td><td>کیف پول ایران</td><td>IRANWallet</td></tr>
+<tr><td>59</td><td>بلو بیزینس</td><td>بلو بیزینس</td></tr>
+</table>
+<div class="note">توجه: برخی فرستنده‌ها در داده مرجع به چند شناسه بانک اشاره می‌کنند؛ نمونه روشن آن 20004002 برای بانک آینده و بانک دی و 300058 برای بانک سرمایه و مؤسسه اعتباری توسعه است. این تعارض باید در resolver با نتیجه ambiguous گزارش شود، نه اینکه یکی به‌صورت تصادفی انتخاب شود. لوگوها باید از asset محلی قابل جایگزینی باشند؛ filenameهای مرجع: ayande.png، eghtesadnovin.png، anasr.png، iranzamin.png، tejarat.png، toseetavon.png، tosesaderat.png، hekmat.png، khavar.png، day.png، refah.png، saman.png، sarmaye.png، sepah.png، sina.png، shahr.png، saderat.png، resalat.png، ghavvamin.png، maskan.png، mellat.png، melli.png، mehreeghtesad.png، mehr.png، parsian.png، pasargad.png، karafarin.png، keshavarzi.png، gardeshgari.png، bluebank.png، tejartparsian.png، omid.png، arman.png، etebaritose.png، afzal.png، samen.png، askar.png، mizan.png، kowsar.png، postbank.png، pod.png، noor.png، markazi.png، sanatvamadan.png، sqev.png، iv.png، jamejam.png، hekmatetka.png، melal.png، sjbank.png، mofid.png، digipay.png، mes.png، iranwallet.png.</div>
+</div>
+
+<!-- ================= 20 DATA CONTRACT ================= -->
+<div class="page">
+<h1 class="sec">۲۰. مدل داده، جریان‌ها و قراردادهای فنی SMS</h1>
+<h2>۲۰.۱ مدل داده پیشنهادی</h2>
+<table><tr><th>Entity</th><th>فیلدهای اصلی</th><th>توضیح</th></tr>
+<tr><td>BankDirectoryEntry</td><td>id، name، logoAsset، senderAliases، isEnabled، sourceVersion، updatedAt</td><td>فهرست بانک/مؤسسه؛ unique sender alias با امکان چند نگاشت و ambiguity</td></tr>
+<tr><td>SmsImportRecord</td><td>id، source، sourceMessageId، senderNormalized، bodyHash، receivedAt، bankId?، status، errorCode?، confidence، createdAt</td><td>ردیابی پردازش و idempotency؛ متن کامل فقط در صورت ضرورت و رمزگذاری‌شده</td></tr>
+<tr><td>SmsParsedCandidate</td><td>recordId، direction?، amountMinor?، currency?، balanceMinor?، accountIdentifier?، bankId?، score، confidence، reasons</td><td>نتیجه parser، مستقل از Ledger</td></tr>
+<tr><td>SmsProcessingPreference</td><td>enabled، autoImportEnabled، historicalImportRange، enabledBankIds، defaultAccountMappings، privacyMode</td><td>تنظیمات و رضایت کاربر</td></tr>
+<tr><td>SmsAccountMapping</td><td>bankId، normalizedAccountSuffix، internalAccountId، matchMode، confirmedByUser</td><td>نگاشت حساب بانکی به حساب برنامه</td></tr></table>
+<h2>۲۰.۲ وضعیت‌های پردازش</h2>
+<p><code>RECEIVED → NORMALIZED → SENDER_RESOLVED → CLASSIFIED → EXTRACTED → REVIEW_REQUIRED / READY_FOR_CONFIRMATION → POSTED</code>. مسیرهای انتهایی دیگر: <code>IGNORED</code>، <code>FALSE_POSITIVE</code>، <code>FAILED_RETRYABLE</code>، <code>FAILED_PERMANENT</code>، <code>DUPLICATE</code>. هر انتقال وضعیت باید timestamp و reason code داشته باشد.</p>
+<h2>۲۰.۳ قواعد ثبت مالی</h2>
+<ul>
+<li>SmsParsedCandidate به‌تنهایی سند مالی نیست و نباید در مانده حساب اثر بگذارد.</li>
+<li>تأیید کاربر باید یک UseCase واحد را فراخوانی کند که تراکنش و journal entry را در یک Room transaction ایجاد کند.</li>
+<li>برای انتقال بین حساب‌های خود کاربر، اگر دو سمت قابل تشخیص‌اند، انتقال داخلی ساخته شود؛ در غیر این صورت یک برداشت/واریز مستقل فقط با تأیید کاربر.</li>
+<li>مانده پیامک یک شاهد کمکی برای reconciliation است؛ نباید به‌صورت مستقیم جایگزین محاسبه مانده از Ledger شود.</li>
+<li>اگر پیامک فقط مبلغ و مانده دارد اما حساب مشخص نیست، به صف بررسی برود؛ ثبت خودکار به حساب پیش‌فرض ممنوع مگر کاربر صریحاً mapping را تأیید کرده باشد.</li>
+<li>پردازش مجدد یک پیامک، حتی بعد از crash یا reinstall/restore، نباید posting تکراری بسازد. Unique key و reference خارجی حفظ شود.</li>
+</ul>
+<h2>۲۰.۴ نمونه تست‌های معنایی مرجع v2.0</h2>
+<p>این موارد باید به تست‌های unit قطعی تبدیل شوند. انتظارها مطابق نمونه‌های ارسالی‌اند؛ برای هر تست، خروجی و دلیل رد/قبول نیز بررسی شود.</p>
+<table><tr><th>ID</th><th>خلاصه ورودی</th><th>انتظار مرجع</th></tr>
+<tr><td>S01</td><td>برداشت ۱٬۲۵۰٬۰۰۰ ریال، حساب ۰۱۰۲۰۳۰۴۵۶۰۰۱، مانده ۵٬۰۰۰٬۰۰۰</td><td>Expense، مبلغ و مانده صحیح، شماره حساب، ok</td></tr>
+<tr><td>S02</td><td>واریز ۲٬۵۰۰٬۰۰۰ ریال به حساب ۱۲۳۴۵۶۷۸۹۰، مانده ۸٬۰۰۰٬۰۰۰</td><td>Income، مبلغ و مانده صحیح، ok</td></tr>
+<tr><td>S03</td><td>«مبلغ ۳۰۰٬۰۰۰ ریال از حساب شما پرید»، مانده ۱٬۲۰۰٬۰۰۰</td><td>Expense، ok</td></tr>
+<tr><td>S04</td><td>انتقال از حساب ۱۱۱ به حساب ۲۲۲، مبلغ ۱٬۰۰۰٬۰۰۰، مانده ۵۰۰٬۰۰۰</td><td>Expense، ok</td></tr>
+<tr><td>S05</td><td>انتقال ۱٬۰۰۰٬۰۰۰ به حساب ۲۲۲، مانده ۳٬۰۰۰٬۰۰۰</td><td>Income، ok</td></tr>
+<tr><td>S06</td><td>خرید اینترنتی ۱۵۰٬۰۰۰، کارت ماسک‌شده، مانده ۲٬۰۰۰٬۰۰۰</td><td>Expense، ok</td></tr>
+<tr><td>S07</td><td>صورتحساب ماهانه صادر شد</td><td>false_positive: صورتحساب</td></tr>
+<tr><td>S08</td><td>حساب مسدود شد و مبلغ نمادین ۹۹۹۹۹۹۹۹۹۹۹۹</td><td>block_notice</td></tr>
+<tr><td>S09</td><td>رمز پویا</td><td>false_positive / route otp</td></tr>
+<tr><td>S10</td><td>مبلغ ۵۰۰ ریال کسر شد</td><td>small_amount</td></tr>
+<tr><td>S11</td><td>sender=9821، واریز بدون مانده</td><td>unknown_sender</td></tr>
+<tr><td>S12</td><td>sender شناخته‌شده، واریز بدون مانده</td><td>no_balance</td></tr>
+<tr><td>S13</td><td>سررسید اقساط تسهیلات</td><td>false_positive</td></tr>
+<tr><td>S14</td><td>برداشت از sender=20004002</td><td>bankAmbiguous=true، ok</td></tr>
+<tr><td>S15</td><td>عدد dot grouped: 1.250.000 و مانده 2.000.000</td><td>Expense، استخراج 1250000 و 2000000، ok</td></tr>
+<tr><td>S16</td><td>واریز ۲٬۵۰۰٬۰۰۰، مانده ۱٬۰۰۰٬۰۰۰</td><td>ok، Income</td></tr>
+<tr><td>S17</td><td>کد تأیید ۱۲۳ ۴۵۶</td><td>route otp، کد 123456؛ هرگز تراکنش مالی نیست</td></tr>
+<tr><td>S18</td><td>برداشت ۱٬۰۰۰٬۰۰۰ همراه «غیرقابل برداشت تا ...» و مانده</td><td>Expense؛ neutralizer عبارت «غیرقابل برداشت» را خنثی می‌کند</td></tr></table>
+<h2>۲۰.۵ تست‌های lookup فرستنده L01–L58</h2>
+<p>برای هر شناسه L01 تا L58، body نمونه مشترک «مبلغ ۱٬۰۰۰٬۰۰۰ ریال از حساب ۰۱۲۳۴۵۶۷۸۹ برداشت شد. مانده ۲٬۰۰۰٬۰۰۰ ریال» است و انتظار processResult=ok. جدول mapping در §۱۹.۱۲ مرجع bankTypeId و bankTypeName است. نگاشت تست‌ها به‌ترتیب شناسه‌ها: L01=1، L02=2، L03=3، L04=4، L05=5، L06=6، L07=7، L08=8، L09=9، L10=10، L11=11، L12=12، L13=13، L14=14، L15=15، L16=16، L17=17، L18=18، L19=19، L20=20، L21=21، L22=22، L23=23، L24=24، L25=25، L26=26، L27=27، L28=28، L29=29، L30=30، L31=55، L32=59، L33=56، L34=31، L35=32، L36=33، L37=34، L38=35، L39=36، L40=37، L41=38، L42=39، L43=40، L44=41، L45=57، L46=58، L47=42، L48=43، L49=45، L50=46، L51=47، L52=48، L53=49، L54=50، L55=51، L56=52، L57=53، L58=54.</p>
+<div class="note red"><b>تعارض‌های داده مرجع که باید تست شوند:</b> در lookup، sender=20004002 به بانک آینده (L01) نسبت داده شده، در directory به بانک آینده و بانک دی؛ در S14 نیز ambiguity مورد انتظار است. sender=200033 در چند نمونه semantic به بانک ملت اشاره دارد، هرچند L21 شناسه 20003304 را برای بانک ملت می‌دهد. sender=300058 در directory برای دو شناسه آمده است. پیاده‌سازی نباید این ناسازگاری‌ها را پنهان یا به‌دلخواه اصلاح کند؛ ابتدا داده خام را حفظ، ambiguity را گزارش و یک لایه override/test fixture صریح تعریف کند. هر اصلاح نیازمند تأیید مالک محصول و ثبت در changelog است.</div>
+<h2>۲۰.۶ معیارهای پذیرش موتور SMS</h2>
+<ul>
+<li>تمام تست‌های L01–L58 و S01–S18 به‌صورت automated unit tests موجود و سبز باشند.</li>
+<li>تست‌های property-based برای ارقام فارسی/عربی/لاتین، جداکننده‌های comma/dot، فاصله و ترتیب کلمات اضافه شوند.</li>
+<li>هیچ OTP، پیامک تبلیغاتی، پیام وام/قسط، مسدودی یا قبضی به CandidateTransaction مالی تبدیل نشود.</li>
+<li>duplicate processing در اجرای همزمان و پس از retry صفر posting تکراری تولید کند.</li>
+<li>در confidence=low، sender unknown، bank ambiguous یا account not found، سیستم به صف بررسی برود.</li>
+<li>پردازش پیامک و import تاریخی در حالت آفلاین کار کند؛ به‌روزرسانی directory از سرور اختیاری و cache‌شده باشد.</li>
+<li>هیچ متن پیامک یا شماره حساب کامل در log، analytics، crash report یا telemetry ارسال نشود.</li>
+</ul>
+</div>
+
+<!-- ================= 21 AGENT PROTOCOL ================= -->
+<div class="page">
+<h1 class="sec">۲۱. پروتکل اجرای ایجنت و معیارهای پذیرش تکمیلی</h1>
+<h2>۲۱.۱ تقسیم کار Sub-Agent</h2>
+<table><tr><th>نقش</th><th>مسئولیت</th><th>خروجی قابل تحویل</th></tr>
+<tr><td>Lead / Architect</td><td>مالک معماری، تقسیم کار، حل تعارض و حفظ سازگاری</td><td>ADR، برنامه فاز، گزارش ادغام</td></tr>
+<tr><td>UI/UX Agent</td><td>پیاده‌سازی Design System و تمام حالت‌های UI طبق §۱۸</td><td>توکن‌ها، کامپوننت‌ها، اسکرین‌شات روشن/تاریک</td></tr>
+<tr><td>Accounting Agent</td><td>بازبینی double-entry، قواعد مالی و posting</td><td>تست invariant و گزارش صحت مالی</td></tr>
+<tr><td>SMS Parser Agent</td><td>پیاده‌سازی parser، bank directory، test fixtures و review queue</td><td>تست L/S، گزارش ambiguity و مستندات parser</td></tr>
+<tr><td>Android Platform Agent</td><td>مجوزها، receiver، WorkManager، policy/permission flow و privacy</td><td>Permission matrix، تست دستگاه و گزارش Play compliance</td></tr>
+<tr><td>QA Agent</td><td>تست integration، UI، accessibility، performance و regression</td><td>گزارش تست و فهرست نقص‌ها</td></tr></table>
+<h2>۲۱.۲ ترتیب اجرا</h2>
+<ol>
+<li>ابتدا کد، مخزن، محیط، وضعیت build، تست‌ها و ساختار موجود را audit کن؛ بدون دلیل فنی مستند، پروژه را از صفر بازنویسی نکن.</li>
+<li>یک برنامه اجرایی مرحله‌بندی‌شده، dependency graph، ریسک‌رجیستر و ADRهای اولیه بساز؛ سپس بدون انتظار برای تأیید معمولی وارد اجرا شو.</li>
+<li>ابتدا Design System و نمونه واقعی صفحات کلیدی را در تم روشن و تاریک بساز؛ خودت با معیارهای بخش‌های ۱۸ و ۲۲ ارزیابی و اصلاح کن؛ تأیید بصری مالک برای ادامه لازم نیست.</li>
+<li>هسته مالی و migrationها را با تست‌های invariant و property-based بساز؛ هیچ داده مالی قطعی خارج از LedgerEngine ثبت نشود.</li>
+<li>موتور SMS را مستقل از Android و با fixtureها پیاده‌سازی کن؛ ابتدا تست‌های L01–L58 و S01–S18 را اجرا و تعارض داده‌ها را صریح مدیریت کن.</li>
+<li>سپس adapterهای Android، مسیرهای دستی/تاریخی/ورودی جدید و در صورت مجاز بودن مسیر دریافت خودکار را متصل کن.</li>
+<li>در هر مرحله، تست، تحلیل خطا، اصلاح و اجرای مجدد را تا رسیدن به معیار خروج ادامه بده؛ سپس خودکار به مرحله بعد برو.</li>
+<li>در پایان هر مرحله گزارش و artefactها را ذخیره کن، اما گزارش‌دهی نباید به توقف اجرا یا انتظار برای پاسخ کاربر منجر شود.</li>
+</ol>
+<h2>۲۱.۳ قوانین غیرقابل مذاکره</h2>
+<ul>
+<li>هیچ تستی برای سبز شدن build حذف یا تضعیف نشود؛ fixture مرجع فقط با دلیل و approval تغییر کند.</li>
+<li>ایجنت‌ها ابتدا از ابزارها و وابستگی‌های موجود استفاده کنند. نصب وابستگی جدید فقط در صورت ضرورت فنی، بررسی مجوز/امنیت/سازگاری و ثبت دلیل مجاز است؛ در صورت نبود امکان نصب، مسیر جایگزین موجود را انتخاب کنند و پروژه را متوقف نکنند.</li>
+<li>هیچ مجوز SMS در Manifest صرفاً به‌عنوان placeholder اضافه نشود. مسیر انتشار و eligibility باید پیش از فعال‌سازی تأیید شود.</li>
+<li>هیچ پیامک بانکی بدون idempotency و کنترل duplicate به Ledger وارد نشود.</li>
+<li>هیچ UI جدیدی خارج از Design Tokens و کامپوننت‌های پایه ساخته نشود.</li>
+<li>برای هر تغییر schema، migration و تست migration اجباری است.</li>
+<li>اطلاعات حساس در لاگ، screenshotهای QA، گزارش ایجنت یا ابزارهای خارجی ماسک شوند.</li>
+</ul>
+<h2>۲۱.۴ بسته تحویل هر مرحله</h2>
+<ul>
+<li>فهرست فایل‌های تغییرکرده و خلاصه معماری.</li>
+<li>خروجی unit/integration/UI tests و نسخه/دستگاه تست.</li>
+<li>اسکرین‌شات صفحه‌ها در تم روشن و تاریک، حداقل در عرض 360 و 412dp.</li>
+<li>گزارش دسترس‌پذیری، RTL، performance و crash.</li>
+<li>گزارش تست parser شامل همه L01–L58 و S01–S18.</li>
+<li>فهرست ریسک‌ها، موارد مبهم داده مرجع و تصمیم‌های نیازمند تأیید.</li>
+</ul>
+<div class="ok"><b>معیار شروع توسعه:</b> ایجنت می‌تواند ساختار پروژه و کارهای مستقل از مجوز SMS را آغاز کند. فعال‌سازی واقعی READ_SMS/RECEIVE_SMS و انتشار Google Play باید پشت یک approval gate بماند. طراحی UI/UX و موتور parser مستقل باید پیش از اتصال به منابع SMS قابل توسعه و تست باشند.</div>
+<h2>۲۱.۵ تاریخچه تغییرات سند</h2>
+<table><tr><th>نسخه</th><th>تغییر</th><th>وضعیت</th></tr>
+<tr><td>v1.0</td><td>سند پایه محصول، معماری مالی، MVP و roadmap</td><td>نسخه اولیه</td></tr>
+<tr><td>v1.1</td><td>افزودن UI/UX Design Bible، تم‌ها و پالت دقیق، Glassmorphism، موتور SMS v2.0، directory بانک‌ها، تست‌های مرجع و پروتکل ایجنت</td><td>نسخه جامع اجرایی؛ خودمختاری مرحله‌ای ایجنت + UI/UX و Performance</td></tr></table>
+</div>
+
+</body>
+</html>

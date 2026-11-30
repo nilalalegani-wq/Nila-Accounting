@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer wallet/ledger card frame -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,34 C30,29.58 33.58,26 38,26 L70,26 C74.42,26 78,29.58 78,34 L78,74 C78,78.42 74.42,82 70,82 L38,82 C33.58,82 30,78.42 30,74 Z" />
+    <!-- Teal ascending financial bar chart inside the ledger -->
+    <path
+        android:fillColor="#20A995"
+        android:pathData="M39,62 L46,62 L46,72 L39,72 Z M50.5,50 L57.5,50 L57.5,72 L50.5,72 Z M62,38 L69,38 L69,72 L62,72 Z" />
+    <!-- Indigo double-entry balance badge -->
+    <path
+        android:fillColor="#5267D8"
+        android:pathData="M39,36 L55,36 L55,42 L39,42 Z" />
+</vector>

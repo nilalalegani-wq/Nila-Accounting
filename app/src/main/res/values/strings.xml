@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Accountix</string>
+    <string name="greeting_good_day">سلام، وقت بخیر</string>
+    <string name="total_balance_title">موجودی کل حساب‌ها</string>
+    <string name="monthly_income">درآمد این ماه</string>
+    <string name="monthly_expense">هزینه این ماه</string>
+    <string name="net_monthly_balance">مانده خالص ماه</string>
+    <string name="recent_transactions">آخرین تراکنش‌ها</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_transactions">تراکنش‌ها</string>
+    <string name="nav_accounts">حساب‌ها</string>
+    <string name="nav_reports">گزارش‌ها</string>
+    <string name="nav_more">بیشتر</string>
+    <string name="action_deposit">واریز / درآمد</string>
+    <string name="action_withdraw">برداشت / هزینه</string>
+    <string name="action_transfer">انتقال وجه</string>
+    <string name="action_sms_parser">پیامک هوشمند</string>
+    <string name="action_debts">اشخاص و بدهی</string>
+    <string name="action_ledger">دفتر روزنامه دوبل</string>
+    <string name="currency_toman">تومان</string>
+    <string name="currency_rial">ریال</string>
+    <string name="sms_center_title">مرکز هوش پیامکی بانکی (v2.0)</string>
+    <string name="debts_contacts_title">اشخاص، طلب و بدهی</string>
+    <string name="settings_title">تنظیمات، امنیت و پشتیبان‌گیری</string>
+    <string name="double_entry_balanced">تراز دوبل: Σ بدهکار = Σ بستانکار</string>
+</resources>
